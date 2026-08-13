@@ -1,122 +1,530 @@
-# VanTrack
+# 🚐 VanTrack
 
-A modern, AI-powered personal expense tracker built with React Native.
+A modern, scalable, and production-ready React Native application for personal expense management. VanTrack helps users automatically track income and expenses through manual entries, Gmail integration, SMS synchronization, analytics, and detailed financial reports.
 
-## 📱 About
-
-VanTrack helps users effortlessly track their income and expenses through manual entry and automatic transaction imports. The goal is to provide a fast, intuitive, and intelligent personal finance management experience.
+The application follows a **Hybrid Feature-Based Architecture**, making it highly maintainable, scalable, and suitable for enterprise-level development.
 
 ---
 
-## 🚀 Features (Planned)
+# 📱 Features
 
-- User Authentication
-- Dashboard Overview
-- Expense & Income Tracking
-- Categories & Budgets
-- Monthly Reports
-- Transaction Search & Filters
-- Automatic SMS Transaction Detection
-- Gmail Transaction Import
-- AI-Powered Expense Insights
-- Dark & Light Themes
-- Offline Support
-- Secure Local Storage
+## Current Planned Features
 
----
-
-## 🛠️ Tech Stack
-
-### Frontend
-
-- React Native CLI
-- React Native 0.86
-- TypeScript
-- React Navigation
-- Redux Toolkit
-- Axios
-
-### Backend
-
-- Spring Boot
-- Java 21
-- PostgreSQL
-- JWT Authentication
-- Docker
+- 🔐 User Authentication
+- 📊 Dashboard Overview
+- 💸 Income & Expense Tracking
+- 📈 Financial Analytics
+- 📑 Reports & Export
+- 📧 Gmail Expense Import
+- 📩 SMS Transaction Synchronization
+- 🔔 Notifications & Reminders
+- 👤 User Profile Management
+- ⚙️ Application Settings
+- 🌍 Localization Support
+- 🌙 Dark Mode Support (Planned)
+- 💾 Offline Storage
+- ☁️ Cloud Synchronization (Future)
 
 ---
 
-## 📂 Project Structure
+# 🏗 Technology Stack
+
+| Category | Technology |
+|----------|------------|
+| Framework | React Native CLI |
+| Language | TypeScript |
+| Navigation | React Navigation v7 |
+| State Management | Redux Toolkit |
+| Server State | TanStack Query |
+| HTTP Client | Axios |
+| Forms | React Hook Form |
+| Validation | Zod |
+| Local Storage | MMKV |
+| Date Library | Day.js |
+| Charts | react-native-gifted-charts |
+| Animations | React Native Reanimated |
+| Bottom Sheets | @gorhom/bottom-sheet |
+| Icons | react-native-vector-icons |
+| Code Quality | ESLint + Prettier |
+
+---
+
+# 📂 Project Structure
 
 ```text
-VanTrack/
-├── android/
-├── ios/
-├── src/
-├── assets/
-├── App.tsx
-├── package.json
-└── README.md
+src/
+├── app/
+├── features/
+├── localization/
+├── services/
+├── shared/
+└── store/
 ```
 
-> The `src` directory will be introduced in the next frontend setup tasks.
+The project follows a **Hybrid Feature-Based Architecture**, where business logic is grouped by feature while reusable infrastructure remains centralized.
 
 ---
 
-## ⚙️ Prerequisites
+# 🏛 Architecture Overview
 
-- Node.js 22+
-- Java JDK 21
+## app/
+
+Contains the application bootstrap and initialization logic.
+
+Responsibilities:
+
+- Application configuration
+- Navigation setup
+- Global providers
+- Root App component
+
+---
+
+## features/
+
+Contains all business domains.
+
+Each feature owns its own:
+
+- API layer
+- Components
+- Screens
+- Hooks
+- Services
+- Store
+- Types
+- Utilities
+
+Examples:
+
+- Authentication
+- Dashboard
+- Transactions
+- Analytics
+- Reports
+- Gmail
+- SMS
+- Notifications
+- Profile
+- Settings
+
+Each feature is isolated to minimize coupling and maximize maintainability.
+
+---
+
+## shared/
+
+Contains reusable code shared across multiple features.
+
+Includes:
+
+- Components
+- Theme
+- API Client
+- Constants
+- Hooks
+- Utilities
+- Validation
+- Types
+- Assets
+
+Feature-specific code should never be placed inside the shared module.
+
+---
+
+## services/
+
+Contains integrations with external systems.
+
+Examples:
+
+- Gmail
+- SMS
+- Notifications
+- Device Permissions
+- Local Storage
+
+Business logic should remain inside feature modules.
+
+---
+
+## store/
+
+Contains the application's global Redux configuration.
+
+Responsibilities:
+
+- Store configuration
+- Root reducer
+- Middleware
+- Typed hooks
+
+Feature slices remain inside their respective feature modules.
+
+---
+
+## localization/
+
+Responsible for multilingual support.
+
+Current language:
+
+- English
+
+Future support:
+
+- Telugu
+- Hindi
+- Tamil
+- Other languages
+
+---
+
+# 📐 Architectural Principles
+
+VanTrack follows several architectural principles:
+
+- Feature-first organization
+- Separation of concerns
+- Reusable shared modules
+- Clean module boundaries
+- Dependency inversion
+- Public module APIs using barrel exports
+- Scalable folder organization
+- Enterprise-ready architecture
+
+---
+
+# 📁 Feature Module Structure
+
+Each feature follows a consistent structure.
+
+```text
+feature/
+
+├── api/
+├── components/
+├── hooks/
+├── screens/
+├── services/
+├── store/
+├── types/
+└── utils/
+```
+
+Additional folders are created only when required.
+
+Examples:
+
+- validation/
+- navigation/
+- widgets/
+- filters/
+- sync/
+- forms/
+
+---
+
+# 🎨 Shared Module Structure
+
+```text
+shared/
+
+├── api/
+├── assets/
+├── components/
+├── constants/
+├── hooks/
+├── theme/
+├── types/
+├── utils/
+└── validation/
+```
+
+Everything inside `shared` must be reusable across multiple features.
+
+---
+
+# 🚀 Getting Started
+
+## Prerequisites
+
+Before running the project, install:
+
+- Node.js
+- npm
+- Java 21
 - Android Studio
 - Android SDK
-- Git
+- React Native CLI
 
 ---
 
-## ▶️ Run the Project
-
-Install dependencies:
+## Install Dependencies
 
 ```bash
 npm install
 ```
 
-Start Metro:
+---
+
+## Start Metro
 
 ```bash
-npx react-native start
-```
-
-Run Android:
-
-```bash
-npx react-native run-android
+npm start
 ```
 
 ---
 
-## 📌 Development Status
+## Run Android
 
-Current Phase:
-
-- ✅ FE-001 – React Native Project Initialization
-
-Upcoming:
-
-- FE-002 – Project Foundation & Folder Architecture
+```bash
+npm run android
+```
 
 ---
 
-## 🤝 Contributing
+## Run iOS
 
-This project is currently under active development.
-
----
-
-## 📄 License
-
-This project is licensed under the MIT License.
+```bash
+npm run ios
+```
 
 ---
 
-Built with ❤️ using React Native.
+# 💻 Development Guidelines
+
+To maintain consistency throughout the project, follow these guidelines:
+
+### Feature Development
+
+- Every business feature belongs inside `features/`
+- Features should remain independent
+- Avoid cross-feature dependencies
+
+---
+
+### Shared Module
+
+Only reusable code belongs inside `shared`.
+
+Examples:
+
+- Buttons
+- Cards
+- Inputs
+- Hooks
+- Utility functions
+
+Do not place feature-specific logic inside the shared module.
+
+---
+
+### Services
+
+Services should only communicate with external systems.
+
+Examples:
+
+- Gmail
+- SMS
+- Notifications
+- Storage
+
+Business workflows belong inside feature services.
+
+---
+
+### State Management
+
+Global configuration:
+
+```text
+src/store
+```
+
+Feature slices:
+
+```text
+features/*/store
+```
+
+---
+
+### Theme
+
+Never hardcode:
+
+- Colors
+- Typography
+- Spacing
+
+Always use the centralized theme system.
+
+---
+
+### Imports
+
+Always use path aliases.
+
+Preferred:
+
+```typescript
+import { Button } from '@shared/components';
+```
+
+Avoid:
+
+```typescript
+import { Button } from '../../../../shared/components';
+```
+
+---
+
+# 📋 Coding Standards
+
+The project follows the following standards:
+
+- TypeScript Strict Mode
+- Functional Components
+- React Hooks
+- Feature Isolation
+- Barrel Exports
+- ESLint
+- Prettier
+- Single Responsibility Principle
+- DRY (Don't Repeat Yourself)
+- Clean Code Principles
+
+---
+
+# 🧪 Testing
+
+Testing will include:
+
+- Unit Tests
+- Component Tests
+- Integration Tests
+- End-to-End Tests
+
+Testing infrastructure will be added in future iterations.
+
+---
+
+# 📈 Project Roadmap
+
+## Phase 1
+
+- Project Foundation
+- Architecture Setup
+
+✅ Completed
+
+---
+
+## Phase 2
+
+- Navigation
+- Theme System
+- Redux Toolkit
+- API Client
+
+---
+
+## Phase 3
+
+- Authentication
+
+- Login
+- Registration
+- Refresh Token
+
+---
+
+## Phase 4
+
+- Dashboard
+- Transactions
+- Categories
+
+---
+
+## Phase 5
+
+- Analytics
+- Reports
+
+---
+
+## Phase 6
+
+- Gmail Integration
+
+---
+
+## Phase 7
+
+- SMS Synchronization
+
+---
+
+## Phase 8
+
+- Notifications
+
+---
+
+## Phase 9
+
+- Offline Support
+
+---
+
+## Phase 10
+
+- Production Release
+
+---
+
+# 🤝 Contributing
+
+This project follows a structured development workflow.
+
+When contributing:
+
+- Follow the existing folder structure.
+- Use TypeScript.
+- Follow naming conventions.
+- Keep features isolated.
+- Write reusable code.
+- Avoid unnecessary dependencies.
+
+---
+
+# 📚 Documentation
+
+Project documentation includes:
+
+- Architecture Decision Records (ADR)
+- API Documentation
+- Jira Task Tracking
+- Feature Specifications
+- Technical Design Documents
+
+---
+
+# 📄 License
+
+This project is currently private.
+
+All rights reserved.
+
+---
+
+# 👨‍💻 Author
+
+**Sai**
+
+Frontend Developer
+
+VanTrack is being developed as a production-ready React Native application following modern software engineering practices and enterprise architecture standards.
