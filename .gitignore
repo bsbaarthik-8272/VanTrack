@@ -1,3 +1,13 @@
+# React Native / Metro
+.expo/
+.expo-shared/
+
+# Metro cache
+.metro/
+
+# React Native logs
+*.tmp
+
 # OSX
 #
 .DS_Store
@@ -73,3 +83,30 @@ yarn-error.log
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs
+*.log
+
+# Temporary files
+tmp/
+temp/
+
+# VS Code
+.vscode/*
+
+# Keep workspace recommendations only
+!.vscode/settings.json
+!.vscode/extensions.json
+
+# macOS
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+Desktop.ini

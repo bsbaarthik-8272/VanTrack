@@ -29,23 +29,23 @@ The application follows a **Hybrid Feature-Based Architecture**, making it highl
 
 # 🏗 Technology Stack
 
-| Category | Technology |
-|----------|------------|
-| Framework | React Native CLI |
-| Language | TypeScript |
-| Navigation | React Navigation v7 |
-| State Management | Redux Toolkit |
-| Server State | TanStack Query |
-| HTTP Client | Axios |
-| Forms | React Hook Form |
-| Validation | Zod |
-| Local Storage | MMKV |
-| Date Library | Day.js |
-| Charts | react-native-gifted-charts |
-| Animations | React Native Reanimated |
-| Bottom Sheets | @gorhom/bottom-sheet |
-| Icons | react-native-vector-icons |
-| Code Quality | ESLint + Prettier |
+| Category         | Technology                 |
+| ---------------- | -------------------------- |
+| Framework        | React Native CLI           |
+| Language         | TypeScript                 |
+| Navigation       | React Navigation v7        |
+| State Management | Redux Toolkit              |
+| Server State     | TanStack Query             |
+| HTTP Client      | Axios                      |
+| Forms            | React Hook Form            |
+| Validation       | Zod                        |
+| Local Storage    | MMKV                       |
+| Date Library     | Day.js                     |
+| Charts           | react-native-gifted-charts |
+| Animations       | React Native Reanimated    |
+| Bottom Sheets    | @gorhom/bottom-sheet       |
+| Icons            | react-native-vector-icons  |
+| Code Quality     | ESLint + Prettier          |
 
 ---
 

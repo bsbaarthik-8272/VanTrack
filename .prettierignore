@@ -1,0 +1,24 @@
+# Dependencies
+node_modules
+
+# React Native
+android
+ios
+
+# Build
+build
+coverage
+
+# Metro
+.metro-health-check*
+
+# Package manager
+package-lock.json
+yarn.lock
+
+# Environment
+.env
+.env.*
+
+# Generated
+*.log
