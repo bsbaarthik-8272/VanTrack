@@ -268,11 +268,29 @@ npm install
 
 ---
 
+## Environment Configuration
+
+VanTrack supports separate configuration for the following environments:
+
+- Development
+- Staging
+- Production
+
+### Environment Files
+
+The project uses the following environment files:
+
+````text
+.env.development
+.env.staging
+.env.production
+.env.example
+
 ## Start Metro
 
 ```bash
 npm start
-```
+````
 
 ---
 
