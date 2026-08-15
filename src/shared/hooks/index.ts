@@ -1,6 +1,3 @@
-export * from './useMount';
-export * from './usePrevious';
-
 export * from './api';
 export * from './auth';
 export * from './debounce';
@@ -11,3 +8,5 @@ export * from './pagination';
 export * from './permissions';
 export * from './storage';
 export * from './theme';
+export * from './useMount';
+export * from './usePrevious';

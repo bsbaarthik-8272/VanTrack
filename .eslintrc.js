@@ -20,8 +20,8 @@ module.exports = {
      * Imports
      * -------------------------------------------------------
      */
-    // 'simple-import-sort/imports': 'error',
-    // 'simple-import-sort/exports': 'error',
+    'simple-import-sort/imports': 'error',
+    'simple-import-sort/exports': 'error',
 
     /*
      * -------------------------------------------------------

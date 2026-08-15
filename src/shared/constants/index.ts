@@ -1,8 +1,7 @@
-export * from './appConfig';
-export * from './environment';
-
 export * from './api';
 export * from './app';
+export * from './appConfig';
+export * from './environment';
 export * from './features';
 export * from './formats';
 export * from './regex';
