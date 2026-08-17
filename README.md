@@ -314,6 +314,39 @@ npm run ios
 
 To maintain consistency throughout the project, follow these guidelines:
 
+## Theme & Design Token System
+
+VanTrack uses a centralized, TypeScript-typed theme and design-token system built with React Native `StyleSheet`.
+
+The theme provides a single source of truth for reusable visual properties across the application.
+
+### Theme Structure
+
+````text
+src/shared/theme/
+├── colors/
+│   └── index.ts
+├── typography/
+│   └── index.ts
+├── spacing/
+│   └── index.ts
+├── radius/
+│   └── index.ts
+├── shadows/
+│   └── index.ts
+├── dimensions/
+│   └── index.ts
+├── light/
+│   └── index.ts
+├── dark/
+│   └── index.ts
+├── types/
+│   └── index.ts
+├── index.ts
+├── themeProvider.ts
+├── useTheme.ts
+└── styleSheet.ts
+
 ### Feature Development
 
 - Every business feature belongs inside `features/`
@@ -359,7 +392,7 @@ Global configuration:
 
 ```text
 src/store
-```
+````
 
 Feature slices:
 
