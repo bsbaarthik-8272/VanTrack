@@ -132,6 +132,327 @@ Feature-specific code should never be placed inside the shared module.
 
 ---
 
+## API Networking
+
+VanTrack uses a centralized Axios-based API networking layer. Feature modules must not create independent Axios instances or make direct HTTP requests throughout screens and components.
+
+The API architecture follows this flow:
+
+```text
+Feature
+   ↓
+TanStack Query
+   ↓
+Feature API
+   ↓
+Shared API Client
+   ↓
+Axios
+   ↓
+Spring Boot
+```
+
+### API Responsibilities
+
+The API layer is divided into two levels.
+
+#### Shared API
+
+The shared API contains infrastructure that is common to all features:
+
+```text
+src/shared/api/
+
+├── client/
+│   ├── apiClient.ts
+│   └── index.ts
+│
+├── interceptors/
+│   ├── requestInterceptor.ts
+│   ├── responseInterceptor.ts
+│   └── index.ts
+│
+├── errors/
+├── requests/
+├── types/
+└── index.ts
+```
+
+The shared API is responsible for:
+
+- Centralized Axios configuration
+- API base URL configuration
+- Request defaults
+- Request interceptor infrastructure
+- Response interceptor infrastructure
+- API error normalization
+- Request cancellation compatibility
+- Common API types
+
+#### Feature API
+
+Feature-specific endpoint logic belongs inside the owning feature.
+
+For example:
+
+```text
+src/features/
+└── transactions/
+    └── api/
+        ├── transactionApi.ts
+        └── types.ts
+```
+
+Other feature API boundaries include:
+
+```text
+src/features/auth/api/
+src/features/transactions/api/
+src/features/dashboard/api/
+src/features/analytics/api/
+src/features/reports/api/
+src/features/profile/api/
+src/features/settings/api/
+src/features/gmail/api/
+src/features/sms/api/
+src/features/notifications/api/
+```
+
+Feature API modules should contain knowledge about their own backend endpoints. Shared API infrastructure should remain independent of individual business features.
+
+---
+
+### API Client
+
+The centralized Axios client is located at:
+
+```text
+src/shared/api/client/apiClient.ts
+```
+
+Features should use the shared `apiClient` instead of creating their own Axios instances.
+
+Example:
+
+```typescript
+import { apiClient } from '@shared/api';
+
+const response = await apiClient.get('/example');
+```
+
+The API client is configured with:
+
+- `baseURL`
+- Request timeout
+- `Content-Type`
+- `Accept`
+
+The API base URL is obtained from the application environment configuration.
+
+Do not hardcode backend URLs inside feature modules.
+
+Avoid:
+
+```typescript
+import axios from 'axios';
+
+axios.get('https://backend.example.com/api/transactions');
+```
+
+Use:
+
+```typescript
+import { apiClient } from '@shared/api';
+
+apiClient.get('/transactions');
+```
+
+---
+
+### Environment Configuration
+
+API configuration is provided by the environment configuration established in `src/app/config`.
+
+The relationship is:
+
+```text
+.env.development
+.env.staging
+.env.production
+        ↓
+react-native-config
+        ↓
+src/app/config/env.ts
+        ↓
+config.apiBaseUrl
+        ↓
+Shared Axios Client
+```
+
+The Axios client uses:
+
+```typescript
+baseURL: config.apiBaseUrl;
+```
+
+This allows the backend URL to change by environment without modifying feature source code.
+
+Environment files include:
+
+```text
+.env.development
+.env.staging
+.env.production
+.env.example
+```
+
+Do not place environment-specific backend URLs directly inside feature API functions.
+
+---
+
+### Request Interceptors
+
+Request interception is centralized in:
+
+```text
+src/shared/api/interceptors/requestInterceptor.ts
+```
+
+The request interceptor provides a central location for functionality that applies to outgoing API requests.
+
+Authentication credentials are intentionally not implemented in the current API foundation. Authentication and token management will be handled by a separate feature.
+
+Development API logging is limited to non-sensitive request metadata.
+
+Sensitive information such as:
+
+- Access tokens
+- Authorization headers
+- Passwords
+- Request credentials
+- Sensitive user data
+
+must never be logged.
+
+---
+
+### Response Interceptors
+
+Response handling is centralized in:
+
+```text
+src/shared/api/interceptors/responseInterceptor.ts
+```
+
+The response interceptor provides a common processing point for successful responses and API errors.
+
+HTTP and network errors are normalized into the shared `ApiError` representation.
+
+Common error categories include:
+
+```text
+400 Bad Request
+401 Unauthorized
+403 Forbidden
+404 Not Found
+409 Conflict
+422 Validation Error
+500 Server Error
+Network Error
+Timeout
+Request Cancellation
+```
+
+The API interceptor does not display UI alerts, toasts, or other user-facing messages.
+
+User-facing error handling belongs to the appropriate application or feature layer.
+
+---
+
+### API Errors
+
+API errors are represented by the shared `ApiError` type.
+
+The current representation supports:
+
+```typescript
+type ApiError = {
+  statusCode?: number;
+  message: string;
+  code?: string;
+  details?: unknown;
+};
+```
+
+The API layer normalizes errors so that consuming layers do not need to handle different Axios error shapes individually.
+
+---
+
+### TanStack Query Integration
+
+TanStack Query manages server state and consumes feature API functions.
+
+The intended pattern is:
+
+```text
+Screen
+   ↓
+Feature Hook
+   ↓
+TanStack Query
+   ↓
+Feature API Function
+   ↓
+Shared API Client
+   ↓
+Axios
+   ↓
+Spring Boot Backend
+```
+
+For example:
+
+```typescript
+const getTransactions = async () => {
+  const response = await apiClient.get('/transactions');
+
+  return response.data;
+};
+```
+
+A feature hook can then consume the feature API function through TanStack Query.
+
+The shared `QueryClient` is configured in:
+
+```text
+src/app/queryClient.ts
+```
+
+The application provides TanStack Query through:
+
+```text
+src/app/providers/AppProviders.tsx
+```
+
+Feature API functions should remain independent of UI components.
+
+---
+
+### API Layer Rules
+
+Follow these rules when adding backend integrations:
+
+1. Use the shared `apiClient`.
+2. Do not create separate Axios instances inside features.
+3. Keep endpoint-specific logic inside the owning feature.
+4. Keep reusable networking infrastructure inside `shared/api`.
+5. Obtain the backend base URL from application configuration.
+6. Use TanStack Query for server-state consumption.
+7. Do not display UI notifications directly from Axios interceptors.
+8. Do not log authentication credentials or sensitive information.
+9. Support request cancellation where the consuming API operation requires it.
+10. Avoid introducing abstractions that do not represent an actual backend requirement.
+
 ## services/
 
 Contains integrations with external systems.
