@@ -1,0 +1,10 @@
+export type { AppError } from './AppError';
+export { ErrorType } from './AppError';
+export { default as ErrorBoundary } from './ErrorBoundary';
+export type { HandledError } from './errorHandler';
+export { handleAppError } from './errorHandler';
+export { mapApiError } from './errorMapper';
+export { ERROR_MESSAGES } from './errorMessages';
+export type { UserFacingError } from './errorPresentation';
+export { toUserFacingError } from './errorPresentation';
+export { handleUnexpectedError, normalizeUnexpectedError } from './unexpectedError';
