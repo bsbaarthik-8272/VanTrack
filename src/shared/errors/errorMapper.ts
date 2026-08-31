@@ -8,11 +8,10 @@ import { type AppError, ErrorType } from './AppError';
  * ApiError. FE-010 is responsible for assigning the application-level
  * meaning represented by ErrorType.
  *
- * Authentication-related HTTP failures are intentionally represented
- * as AUTHENTICATION errors here. Authentication behavior such as
- * logout,
+ * Authentication-related HTTP failures are represented as
+ * AUTHENTICATION errors. Authentication behavior such as logout,
  * token refresh, session clearing, or navigation is handled by the
- * authentication feature in a future ticket.
+ * authentication feature.
  *
  * @param error Normalized API error from the API layer.
  * @returns Application-level error.
@@ -23,14 +22,10 @@ export const mapApiError = (error: ApiError): AppError => {
   let type: ErrorType;
 
   switch (statusCode) {
-    /**
-     * Authentication boundary.
-     *
-     * A 401 response means the application must treat the request
-     * as an authentication/session-related failure.
-     *
-     * No authentication action is performed here.
-     */
+    case 400:
+      type = ErrorType.VALIDATION;
+      break;
+
     case 401:
       type = ErrorType.AUTHENTICATION;
       break;
@@ -52,11 +47,7 @@ export const mapApiError = (error: ApiError): AppError => {
       break;
 
     default:
-      if (statusCode !== undefined && statusCode >= 500) {
-        type = ErrorType.API;
-      } else {
-        type = ErrorType.API;
-      }
+      type = ErrorType.API;
       break;
   }
 

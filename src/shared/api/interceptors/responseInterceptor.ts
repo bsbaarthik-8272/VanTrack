@@ -1,5 +1,6 @@
 import axios, { type AxiosError, type AxiosResponse } from 'axios';
 
+import { retryWithRefreshedToken } from '../../../features/auth/services';
 import type { ApiError } from '../errors';
 
 const getHttpErrorMessage = (statusCode: number): string => {
@@ -71,6 +72,7 @@ export const responseInterceptor = (response: AxiosResponse): AxiosResponse => {
     const url = response.config.url ?? '';
 
     // Development-only API response logging.
+    // Never log authentication credentials or response bodies.
     // eslint-disable-next-line no-console
     console.log(`[API Response] ${response.status} ${method} ${url}`);
   }
@@ -78,7 +80,17 @@ export const responseInterceptor = (response: AxiosResponse): AxiosResponse => {
   return response;
 };
 
-export const responseErrorInterceptor = (error: AxiosError): Promise<never> => {
+export const responseErrorInterceptor = async (
+  error: AxiosError,
+): Promise<AxiosResponse | never> => {
+  if (error.response?.status === 401) {
+    const retryResponse = await retryWithRefreshedToken(error);
+
+    if (retryResponse) {
+      return retryResponse;
+    }
+  }
+
   const apiError = normalizeApiError(error);
 
   if (__DEV__) {
@@ -86,6 +98,7 @@ export const responseErrorInterceptor = (error: AxiosError): Promise<never> => {
     const url = error.config?.url ?? '';
 
     // Development-only API error logging.
+    // Never log authentication credentials or request headers.
     // eslint-disable-next-line no-console
     console.log(
       `[API Error] ${apiError.statusCode ?? apiError.code ?? 'UNKNOWN'} ${method} ${url}`,
