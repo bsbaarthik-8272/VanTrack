@@ -1,5 +1,7 @@
 import { combineReducers, createSlice } from '@reduxjs/toolkit';
 
+import { authReducer } from '../features/auth/store';
+
 /**
  * Infrastructure-only Redux state.
  *
@@ -19,9 +21,6 @@ import { combineReducers, createSlice } from '@reduxjs/toolkit';
  * - Transaction API failure → TanStack Query
  * - Dashboard query failure → TanStack Query
  * - Generic network failure → TanStack Query / feature UI
- *
- * Authentication behavior itself is intentionally out of scope for
- * FE-010 Task 7.
  */
 const infrastructureSlice = createSlice({
   name: 'infrastructure',
@@ -31,6 +30,7 @@ const infrastructureSlice = createSlice({
 
 const rootReducer = combineReducers({
   infrastructure: infrastructureSlice.reducer,
+  auth: authReducer,
 });
 
 export default rootReducer;
