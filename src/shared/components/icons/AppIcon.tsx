@@ -1,0 +1,40 @@
+import type { StyleProp, TextStyle } from 'react-native';
+import MaterialIcons from 'react-native-vector-icons/MaterialIcons';
+
+import { useTheme } from '../../theme';
+
+const materialIconNames = {
+  add: 'add',
+  arrowLeft: 'arrow-back',
+  chevronLeft: 'chevron-left',
+  close: 'close',
+  search: 'search',
+  settings: 'settings',
+} as const;
+
+export type AppIconName = keyof typeof materialIconNames;
+
+export interface AppIconProps {
+  name: AppIconName;
+  size?: number;
+  color?: string;
+  style?: StyleProp<TextStyle>;
+  accessibilityLabel?: string;
+}
+
+export const AppIcon = ({ name, size, color, style, accessibilityLabel }: AppIconProps) => {
+  const { theme } = useTheme();
+
+  return (
+    <MaterialIcons
+      accessible={Boolean(accessibilityLabel)}
+      accessibilityElementsHidden={!accessibilityLabel}
+      accessibilityLabel={accessibilityLabel}
+      accessibilityRole={accessibilityLabel ? 'image' : 'none'}
+      color={color ?? theme.colors.text.primary}
+      name={materialIconNames[name]}
+      size={size ?? theme.dimensions.iconSize}
+      style={style}
+    />
+  );
+};
