@@ -17,6 +17,13 @@ export type ThemeColors = {
     inverse: string;
   };
 
+  google: {
+    red: string;
+    yellow: string;
+    green: string;
+    blue: string;
+  };
+
   border: {
     default: string;
     subtle: string;

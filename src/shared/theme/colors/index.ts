@@ -45,6 +45,16 @@ export const colors = {
   },
 
   /**
+   * Google sign-in mark colors.
+   */
+  google: {
+    red: '#D94049',
+    yellow: '#FDB700',
+    green: '#27AE60',
+    blue: '#4285F4',
+  },
+
+  /**
    * Border and divider colors.
    */
   border: {

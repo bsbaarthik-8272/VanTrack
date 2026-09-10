@@ -105,7 +105,7 @@ export const AppButton = ({
     >
       {loading ? (
         <LoadingIndicator color={indicatorColor} />
-      ) : (
+      ) : typeof children === 'string' ? (
         <AppText
           variant="button"
           style={[
@@ -117,6 +117,8 @@ export const AppButton = ({
         >
           {children}
         </AppText>
+      ) : (
+        children
       )}
     </Pressable>
   );

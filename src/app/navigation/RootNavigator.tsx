@@ -1,46 +1,51 @@
 import { NavigationContainer } from '@react-navigation/native';
-import React, { useEffect } from 'react';
-import { ActivityIndicator, StyleSheet, View } from 'react-native';
+import React, { useEffect, useState } from 'react';
 
+import { SplashScreen } from '../../features/auth/screens';
 import { restoreAuthenticationSession } from '../../features/auth/services';
 import { useAppSelector } from '../../store/hooks';
 import AuthNavigator from './AuthNavigator';
 import MainNavigator from './MainNavigator';
 
-const RootNavigator = () => {
+const SPLASH_MINIMUM_DURATION_MS = 5000;
+
+const RootNavigator = (): React.JSX.Element => {
   const authStatus = useAppSelector((state) => state.auth.status);
+
+  const [isSplashDurationComplete, setIsSplashDurationComplete] = useState(false);
+
+  useEffect(() => {
+    const splashTimer = setTimeout(() => {
+      setIsSplashDurationComplete(true);
+    }, SPLASH_MINIMUM_DURATION_MS);
+
+    return () => {
+      clearTimeout(splashTimer);
+    };
+  }, []);
 
   useEffect(() => {
     void restoreAuthenticationSession();
   }, []);
 
-  const renderNavigator = () => {
+  const isStartupComplete = isSplashDurationComplete && authStatus !== 'INITIALIZING';
+
+  const renderNavigator = (): React.JSX.Element => {
+    if (!isStartupComplete) {
+      return <SplashScreen />;
+    }
+
     switch (authStatus) {
       case 'AUTHENTICATED':
         return <MainNavigator />;
 
       case 'UNAUTHENTICATED':
-        return <AuthNavigator />;
-
-      case 'INITIALIZING':
       default:
-        return (
-          <View style={styles.startupContainer}>
-            <ActivityIndicator />
-          </View>
-        );
+        return <AuthNavigator />;
     }
   };
 
   return <NavigationContainer>{renderNavigator()}</NavigationContainer>;
 };
-
-const styles = StyleSheet.create({
-  startupContainer: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
 
 export default RootNavigator;

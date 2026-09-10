@@ -25,6 +25,13 @@ export const darkTheme = {
       inverse: '#0F172A',
     },
 
+    google: {
+      red: '#D94049',
+      yellow: '#FDB700',
+      green: '#27AE60',
+      blue: '#4285F4',
+    },
+
     border: {
       default: '#334155',
       subtle: '#475569',
