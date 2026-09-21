@@ -17,6 +17,7 @@ export const darkTheme = {
 
     background: '#0F172A',
     surface: '#1E293B',
+    surfaceMuted: '#334155',
 
     text: {
       primary: '#F8FAFC',

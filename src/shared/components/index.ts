@@ -8,5 +8,6 @@ export * from './icons';
 export * from './inputs';
 export * from './loaders';
 export * from './modals';
+export * from './navigation';
 export * from './screen';
 export * from './text';

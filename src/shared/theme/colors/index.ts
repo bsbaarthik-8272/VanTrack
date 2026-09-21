@@ -35,6 +35,11 @@ export const colors = {
   surface: '#FFFFFF',
 
   /**
+   * Muted surface used for secondary UI elements such as avatars.
+   */
+  surfaceMuted: '#E6EDF9',
+
+  /**
    * Text colors.
    */
   text: {

@@ -2,6 +2,8 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { DashboardScreen } from '../../features/dashboard/screens';
+import { AppBottomBar } from '../../shared/components';
 import { TAB_ROUTES } from '../../shared/constants/routes';
 import { BottomTabParamList } from '../../shared/types/navigation';
 
@@ -17,8 +19,6 @@ const PlaceholderScreen = ({ title }: PlaceholderScreenProps) => {
   );
 };
 
-const DashboardScreen = () => <PlaceholderScreen title="Dashboard" />;
-
 const TransactionsScreen = () => <PlaceholderScreen title="Transactions" />;
 
 const AnalyticsScreen = () => <PlaceholderScreen title="Analytics" />;
@@ -32,6 +32,7 @@ const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 const BottomTabNavigator = () => {
   return (
     <BottomTab.Navigator
+      tabBar={(props) => <AppBottomBar {...props} />}
       screenOptions={{
         headerShown: false,
         tabBarHideOnKeyboard: true,
@@ -87,6 +88,7 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+
   title: {
     fontSize: 24,
   },

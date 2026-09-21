@@ -9,6 +9,7 @@ export type ThemeColors = {
   secondary: string;
   background: string;
   surface: string;
+  surfaceMuted: string;
 
   text: {
     primary: string;

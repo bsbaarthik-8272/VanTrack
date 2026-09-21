@@ -12,6 +12,7 @@ export const dimensions = {
   inputHeight: 48,
   iconSize: 24,
   avatarSize: 40,
+  dashboardAvatarSize: 52,
   headerHeight: 56,
   tabBarHeight: 64,
 } as const;
