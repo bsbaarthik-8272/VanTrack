@@ -41,11 +41,11 @@ export const TRANSACTION_CATEGORY_OPTIONS: ReadonlyArray<TransactionCategory> = 
     value: 'EDUCATION',
   },
   {
-    label: 'Salary',
-    value: 'SALARY',
+    label: 'Income',
+    value: 'INCOME',
   },
   {
-    label: 'Other',
+    label: 'Others',
     value: 'OTHER',
   },
 ];

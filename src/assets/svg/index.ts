@@ -9,6 +9,7 @@ export { default as GoogleIcon } from './GoogleIcon';
 export {
   BackIcon,
   BillsIcon,
+  DropdownIcon,
   EntertainmentIcon,
   FitnessIcon,
   FoodIcon,

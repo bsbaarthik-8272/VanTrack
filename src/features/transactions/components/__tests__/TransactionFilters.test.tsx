@@ -326,6 +326,28 @@ describe('TransactionFilters', () => {
       expect(screen.getByTestId('filter-sheet-Select Category')).toBeTruthy();
     });
 
+    it('marks All Categories selected when no category filter is active', async () => {
+      const screen = await render(<TransactionFilters {...createDefaultProps()} />);
+
+      await fireEvent.press(
+        screen.getByRole('button', {
+          name: 'Select transaction category',
+        }),
+      );
+
+      expect(
+        screen.getByRole('button', {
+          name: 'Sheet option All Categories',
+        }).props.accessibilityState.selected,
+      ).toBe(true);
+
+      expect(
+        screen.getByRole('button', {
+          name: 'Sheet option Food',
+        }).props.accessibilityState.selected,
+      ).toBe(false);
+    });
+
     it('passes the selected category to onCategoryChange', async () => {
       const props = createDefaultProps();
 

@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { DropdownIcon } from '../../../assets/svg';
 import { useTheme } from '../../../shared/theme';
 import { TRANSACTION_CATEGORY_OPTIONS } from '../filters';
 import type { TransactionSortBy, TransactionSortDirection, TransactionType } from '../types';
@@ -170,9 +171,11 @@ export const TransactionFilters = ({
             onPress={() => setIsCategorySheetVisible(true)}
             style={styles.secondaryFilter}
           >
-            <Text style={styles.secondaryFilterText}>{category || 'Category'}</Text>
+            <Text style={styles.secondaryFilterText} numberOfLines={1} ellipsizeMode="tail">
+              {category || 'Category'}
+            </Text>
 
-            <Text style={styles.chevron}>â–¼</Text>
+            <DropdownIcon width={20} height={20} />
           </TouchableOpacity>
 
           {/* Date Range */}
@@ -182,11 +185,11 @@ export const TransactionFilters = ({
             onPress={() => onDateRangeChange(dateRange === 'THIS_MONTH' ? 'TODAY' : 'THIS_MONTH')}
             style={styles.secondaryFilter}
           >
-            <Text style={styles.secondaryFilterText}>
+            <Text style={styles.secondaryFilterText} numberOfLines={1} ellipsizeMode="tail">
               {dateRange === 'TODAY' ? 'Today' : 'This Month'}
             </Text>
 
-            <Text style={styles.chevron}>â–¼</Text>
+            <DropdownIcon width={20} height={20} />
           </TouchableOpacity>
 
           {/* Sort */}
@@ -203,7 +206,7 @@ export const TransactionFilters = ({
               {selectedSortOption?.label ?? 'Sort'}
             </Text>
 
-            <Text style={styles.chevron}>â–¼</Text>
+            <DropdownIcon width={20} height={20} />
           </TouchableOpacity>
         </View>
       </View>
@@ -213,7 +216,7 @@ export const TransactionFilters = ({
         visible={isCategorySheetVisible}
         title="Select Category"
         options={TRANSACTION_CATEGORY_OPTIONS}
-        selectedValue={category}
+        selectedValue={category ?? ''}
         onSelect={handleCategorySelect}
         onClose={() => setIsCategorySheetVisible(false)}
       />
@@ -297,11 +300,5 @@ const createStyles = (theme: ReturnType<typeof useTheme>['theme']) =>
       fontWeight: '600',
       color: theme.colors.text.primary,
       flexShrink: 1,
-    },
-
-    chevron: {
-      ...theme.typography.caption,
-      fontWeight: '700',
-      color: theme.colors.text.secondary,
     },
   });

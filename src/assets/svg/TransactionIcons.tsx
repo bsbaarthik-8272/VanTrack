@@ -286,3 +286,9 @@ export const InsuranceIcon = ({ width, height }: IconProps) => (
     <Path d="M12 10v4M10 12h4" stroke="#04009A" strokeWidth="1.1" strokeLinecap="round" />
   </Svg>
 );
+
+export const DropdownIcon = ({ width, height }: IconProps) => (
+  <Svg width={width} height={height} viewBox="0 0 24 24" fill="#000000">
+    <Path d="M7 10l5 5 5-5" />
+  </Svg>
+);
