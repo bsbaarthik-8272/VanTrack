@@ -1,1 +1,1 @@
-export {};
+export { transactionsApi } from './transactionsApi';

@@ -7,6 +7,18 @@ export const typography = {
     lineHeight: 40,
   },
 
+  pageTitle: {
+    fontSize: 32,
+    fontWeight: '800',
+    lineHeight: 39,
+  },
+
+  pageSubtitle: {
+    fontSize: 13,
+    fontWeight: '500',
+    lineHeight: 16,
+  },
+
   heading1: {
     fontSize: 28,
     fontWeight: '700',
@@ -59,6 +71,12 @@ export const typography = {
     fontSize: 14,
     fontWeight: '500',
     lineHeight: 20,
+  },
+
+  sectionLabel: {
+    fontSize: 13,
+    fontWeight: '700',
+    lineHeight: 16,
   },
 } satisfies Record<string, TextStyle>;
 

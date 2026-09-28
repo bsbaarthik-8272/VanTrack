@@ -15,6 +15,8 @@ export type ThemeColors = {
     primary: string;
     secondary: string;
     heading: string;
+    pageTitle: string;
+    pageSubtitle: string;
     inverse: string;
   };
 

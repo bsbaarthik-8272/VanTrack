@@ -13,7 +13,9 @@ export const radius = {
   sm: 4,
   md: 8,
   lg: 12,
+  headerButton: 14,
   xl: 16,
+  card: 18,
   full: 9999,
 } as const;
 

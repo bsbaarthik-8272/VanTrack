@@ -6,8 +6,10 @@ import { useTheme } from '../../theme';
 const materialIconNames = {
   add: 'add',
   arrowLeft: 'arrow-back',
+  arrowUpRight: 'north-east',
   chevronLeft: 'chevron-left',
   close: 'close',
+  receipt: 'receipt-long',
   search: 'search',
   settings: 'settings',
 } as const;

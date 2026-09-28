@@ -7,6 +7,7 @@ export {
 } from './BottomBarIcons';
 export { default as GoogleIcon } from './GoogleIcon';
 export {
+  BackIcon,
   BillsIcon,
   EntertainmentIcon,
   FitnessIcon,

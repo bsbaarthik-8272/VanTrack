@@ -265,9 +265,7 @@ describe('RegisterScreen', () => {
   it('navigates to Login when Sign In is pressed', async () => {
     const screen = await render(<RegisterScreen />);
 
-    await act(async () => {
-      fireEvent.press(screen.getByLabelText('Sign in'));
-    });
+    await fireEvent.press(screen.getByLabelText('Sign in'));
 
     expect(mockNavigate).toHaveBeenCalledWith('Login');
   });
@@ -276,7 +274,7 @@ describe('RegisterScreen', () => {
     const screen = await render(<RegisterScreen />);
 
     await act(async () => {
-      fireEvent.press(screen.getByLabelText('Create account'));
+      await fireEvent.press(screen.getByLabelText('Create account'));
     });
 
     await waitFor(() => {
@@ -292,18 +290,15 @@ describe('RegisterScreen', () => {
   it('shows a validation error when passwords do not match', async () => {
     const screen = await render(<RegisterScreen />);
 
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your full name'), 'John Doe');
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your email'), 'john@example.com');
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'Password123!');
+    await fireEvent.changeText(
+      screen.getByPlaceholderText('Re-enter your password'),
+      'Different123!',
+    );
     await act(async () => {
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your full name'), 'John Doe');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your email'), 'john@example.com');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'Password123!');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Re-enter your password'), 'Different123!');
-    });
-
-    await act(async () => {
-      fireEvent.press(screen.getByLabelText('Create account'));
+      await fireEvent.press(screen.getByLabelText('Create account'));
     });
 
     await waitFor(() => {
@@ -316,11 +311,11 @@ describe('RegisterScreen', () => {
   it('shows password match feedback when passwords match', async () => {
     const screen = await render(<RegisterScreen />);
 
-    await act(async () => {
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'Password123!');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Re-enter your password'), 'Password123!');
-    });
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'Password123!');
+    await fireEvent.changeText(
+      screen.getByPlaceholderText('Re-enter your password'),
+      'Password123!',
+    );
 
     await waitFor(() => {
       expect(screen.getByText('✓ Passwords match')).toBeTruthy();
@@ -336,18 +331,15 @@ describe('RegisterScreen', () => {
 
     const screen = await render(<RegisterScreen />);
 
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your full name'), 'John Doe');
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your email'), 'john@example.com');
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'Password123!');
+    await fireEvent.changeText(
+      screen.getByPlaceholderText('Re-enter your password'),
+      'Password123!',
+    );
     await act(async () => {
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your full name'), 'John Doe');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your email'), 'john@example.com');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'Password123!');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Re-enter your password'), 'Password123!');
-    });
-
-    await act(async () => {
-      fireEvent.press(screen.getByLabelText('Create account'));
+      await fireEvent.press(screen.getByLabelText('Create account'));
     });
 
     await waitFor(() => {
@@ -368,24 +360,19 @@ describe('RegisterScreen', () => {
 
     const screen = await render(<RegisterScreen />);
 
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your full name'), 'John Doe');
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your email'), 'john@example.com');
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'Password123!');
+    await fireEvent.changeText(
+      screen.getByPlaceholderText('Re-enter your password'),
+      'Password123!',
+    );
     await act(async () => {
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your full name'), 'John Doe');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your email'), 'john@example.com');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'Password123!');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Re-enter your password'), 'Password123!');
+      await fireEvent.press(screen.getByLabelText('Create account'));
     });
 
-    await act(async () => {
-      fireEvent.press(screen.getByLabelText('Create account'));
-    });
-
-    await waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith('Login');
-    });
-  });
+    expect(mockNavigate).toHaveBeenCalledWith('Login');
+  }, 10000);
 
   it('shows an error when registration fails', async () => {
     mockRegister.mockRejectedValueOnce({
@@ -394,18 +381,15 @@ describe('RegisterScreen', () => {
 
     const screen = await render(<RegisterScreen />);
 
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your full name'), 'John Doe');
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your email'), 'john@example.com');
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'Password123!');
+    await fireEvent.changeText(
+      screen.getByPlaceholderText('Re-enter your password'),
+      'Password123!',
+    );
     await act(async () => {
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your full name'), 'John Doe');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your email'), 'john@example.com');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'Password123!');
-
-      fireEvent.changeText(screen.getByPlaceholderText('Re-enter your password'), 'Password123!');
-    });
-
-    await act(async () => {
-      fireEvent.press(screen.getByLabelText('Create account'));
+      await fireEvent.press(screen.getByLabelText('Create account'));
     });
 
     await waitFor(() => {
@@ -425,27 +409,19 @@ describe('RegisterScreen', () => {
     expect(passwordInput.props.secureTextEntry).toBe(true);
     expect(confirmPasswordInput.props.secureTextEntry).toBe(true);
 
-    await act(async () => {
-      fireEvent.press(screen.getByLabelText('Show password'));
-    });
+    await fireEvent.press(screen.getByLabelText('Show password'));
 
     expect(passwordInput.props.secureTextEntry).toBe(false);
 
-    await act(async () => {
-      fireEvent.press(screen.getByLabelText('Hide password'));
-    });
+    await fireEvent.press(screen.getByLabelText('Hide password'));
 
     expect(passwordInput.props.secureTextEntry).toBe(true);
 
-    await act(async () => {
-      fireEvent.press(screen.getByLabelText('Show confirm password'));
-    });
+    await fireEvent.press(screen.getByLabelText('Show confirm password'));
 
     expect(confirmPasswordInput.props.secureTextEntry).toBe(false);
 
-    await act(async () => {
-      fireEvent.press(screen.getByLabelText('Hide confirm password'));
-    });
+    await fireEvent.press(screen.getByLabelText('Hide confirm password'));
 
     expect(confirmPasswordInput.props.secureTextEntry).toBe(true);
   });

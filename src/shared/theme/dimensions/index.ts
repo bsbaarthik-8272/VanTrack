@@ -10,10 +10,17 @@
 export const dimensions = {
   buttonHeight: 48,
   inputHeight: 48,
+
+  searchHeight: 45,
+  filterHeight: 34,
+
   iconSize: 24,
   avatarSize: 40,
   dashboardAvatarSize: 52,
-  headerHeight: 56,
+
+  headerHeight: 80,
+  headerNavigationButtonSize: 46,
+
   tabBarHeight: 64,
 } as const;
 

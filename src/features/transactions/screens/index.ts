@@ -1,1 +1,1 @@
-export {};
+export { TransactionsScreen } from './TransactionsScreen';

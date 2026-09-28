@@ -57,6 +57,17 @@ export const shadows = {
     shadowOpacity: 0.16,
     shadowRadius: 8,
   },
+
+  header: {
+    elevation: 3,
+    shadowColor: '#0F172A',
+    shadowOffset: {
+      width: 0,
+      height: 8,
+    },
+    shadowOpacity: 0.06,
+    shadowRadius: 24,
+  },
 } satisfies Record<string, ViewStyle>;
 
 export type Shadows = typeof shadows;

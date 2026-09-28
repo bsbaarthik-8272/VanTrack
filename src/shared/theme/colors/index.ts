@@ -46,6 +46,10 @@ export const colors = {
     primary: '#1E293B',
     secondary: '#64748B',
     heading: '#17203A',
+
+    pageTitle: '#11192C',
+    pageSubtitle: '#66758D',
+
     inverse: '#FFFFFF',
   },
 

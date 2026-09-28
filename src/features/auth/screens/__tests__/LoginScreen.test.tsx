@@ -1,4 +1,4 @@
-import { act, fireEvent, render, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, waitFor } from '@testing-library/react-native';
 import React from 'react';
 
 import LoginScreen from '../LoginScreen';
@@ -259,9 +259,7 @@ describe('LoginScreen', () => {
   it('navigates to Register when Create Account is pressed', async () => {
     const screen = await render(<LoginScreen />);
 
-    await act(async () => {
-      fireEvent.press(screen.getByText('Create Account'));
-    });
+    await fireEvent.press(screen.getByText('Create Account'));
 
     expect(mockNavigate).toHaveBeenCalledWith('Register');
   });
@@ -269,9 +267,7 @@ describe('LoginScreen', () => {
   it('shows validation errors when submitting empty fields', async () => {
     const screen = await render(<LoginScreen />);
 
-    await act(async () => {
-      fireEvent.press(screen.getByText('Continue'));
-    });
+    await fireEvent.press(screen.getByText('Continue'));
 
     await waitFor(() => {
       expect(screen.getByText('Email is required')).toBeTruthy();
@@ -286,24 +282,23 @@ describe('LoginScreen', () => {
 
     const screen = await render(<LoginScreen />);
 
-    await act(async () => {
-      fireEvent.changeText(
-        screen.getByPlaceholderText('Enter your email address'),
-        'test@example.com',
-      );
-
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'Password123!');
-    });
-
-    await act(async () => {
-      fireEvent.press(screen.getByText('Continue'));
-    });
+    await fireEvent.changeText(
+      screen.getByPlaceholderText('Enter your email address'),
+      'test@example.com',
+    );
+    await fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'Password123!');
+    await fireEvent.press(screen.getByText('Continue'));
 
     await waitFor(() => {
-      expect(mockLogin).toHaveBeenCalledWith({
-        email: 'test@example.com',
-        password: 'Password123!',
-      });
+      expect(mockLogin).toHaveBeenCalledWith(
+        {
+          email: 'test@example.com',
+          password: 'Password123!',
+        },
+        {
+          onSuccess: expect.any(Function),
+        },
+      );
     });
   });
 
@@ -314,18 +309,15 @@ describe('LoginScreen', () => {
 
     const screen = await render(<LoginScreen />);
 
-    await act(async () => {
-      fireEvent.changeText(
-        screen.getByPlaceholderText('Enter your email address'),
-        'wrong@example.com',
-      );
-
-      fireEvent.changeText(screen.getByPlaceholderText('Enter your password'), 'wrong-password');
-    });
-
-    await act(async () => {
-      fireEvent.press(screen.getByText('Continue'));
-    });
+    await fireEvent.changeText(
+      screen.getByPlaceholderText('Enter your email address'),
+      'wrong@example.com',
+    );
+    await fireEvent.changeText(
+      screen.getByPlaceholderText('Enter your password'),
+      'wrong-password',
+    );
+    await fireEvent.press(screen.getByText('Continue'));
 
     await waitFor(() => {
       expect(
@@ -341,15 +333,11 @@ describe('LoginScreen', () => {
 
     expect(passwordInput.props.secureTextEntry).toBe(true);
 
-    await act(async () => {
-      fireEvent.press(screen.getByLabelText('Show password'));
-    });
+    await fireEvent.press(screen.getByLabelText('Show password'));
 
     expect(passwordInput.props.secureTextEntry).toBe(false);
 
-    await act(async () => {
-      fireEvent.press(screen.getByLabelText('Hide password'));
-    });
+    await fireEvent.press(screen.getByLabelText('Hide password'));
 
     expect(passwordInput.props.secureTextEntry).toBe(true);
   });

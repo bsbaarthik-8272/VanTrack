@@ -3,6 +3,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { DashboardScreen } from '../../features/dashboard/screens';
+import { TransactionsScreen } from '../../features/transactions/screens';
 import { AppBottomBar } from '../../shared/components';
 import { TAB_ROUTES } from '../../shared/constants/routes';
 import { BottomTabParamList } from '../../shared/types/navigation';
@@ -18,8 +19,6 @@ const PlaceholderScreen = ({ title }: PlaceholderScreenProps) => {
     </View>
   );
 };
-
-const TransactionsScreen = () => <PlaceholderScreen title="Transactions" />;
 
 const AnalyticsScreen = () => <PlaceholderScreen title="Analytics" />;
 
