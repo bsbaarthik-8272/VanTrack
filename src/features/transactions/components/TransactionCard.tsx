@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import {
   BillsIcon,
@@ -23,6 +23,7 @@ import { getTransactionRelativeDateTime, getTransactionTime } from '../utils';
 type TransactionCardProps = {
   transaction: TransactionResponse;
   showRelativeDate?: boolean;
+  onPress?: () => void;
 };
 
 type TransactionCategoryIconProps = {
@@ -71,6 +72,7 @@ const getTransactionIcon = (transactionType: 'INCOME' | 'EXPENSE'): 'receipt' | 
 export const TransactionCard = ({
   transaction,
   showRelativeDate = false,
+  onPress,
 }: TransactionCardProps) => {
   const { theme } = useTheme();
 
@@ -93,13 +95,14 @@ export const TransactionCard = ({
   const styles = createStyles(theme);
 
   return (
-    <View
+    <Pressable
       accessible
       accessibilityRole="button"
       accessibilityLabel={`${transaction.merchant}, ${
         transaction.category
       }, ${transactionType.toLowerCase()}, ${formatAmount(transaction.amount)}`}
-      style={styles.card}
+      onPress={onPress}
+      style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
     >
       <View style={styles.leftSection}>
         <View
@@ -148,7 +151,7 @@ export const TransactionCard = ({
 
         <Text style={styles.typeLabel}>{isIncome ? 'Income' : 'Expense'}</Text>
       </View>
-    </View>
+    </Pressable>
   );
 };
 
@@ -166,6 +169,10 @@ const createStyles = (theme: ReturnType<typeof useTheme>['theme']) =>
       alignItems: 'center',
       justifyContent: 'space-between',
       gap: theme.spacing.sm + theme.spacing.xs,
+    },
+
+    cardPressed: {
+      opacity: 0.7,
     },
 
     leftSection: {

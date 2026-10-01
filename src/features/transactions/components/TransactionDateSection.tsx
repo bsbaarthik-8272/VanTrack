@@ -8,9 +8,14 @@ import { TransactionCard } from './TransactionCard';
 export type TransactionDateSectionProps = {
   title: string;
   transactions: TransactionResponse[];
+  onTransactionPress?: (transaction: TransactionResponse) => void;
 };
 
-export const TransactionDateSection = ({ title, transactions }: TransactionDateSectionProps) => {
+export const TransactionDateSection = ({
+  title,
+  transactions,
+  onTransactionPress,
+}: TransactionDateSectionProps) => {
   const { theme } = useTheme();
 
   const styles = createStyles(theme);
@@ -33,6 +38,7 @@ export const TransactionDateSection = ({ title, transactions }: TransactionDateS
             key={transaction.id}
             transaction={transaction}
             showRelativeDate={showRelativeDate}
+            onPress={() => onTransactionPress?.(transaction)}
           />
         ))}
       </View>

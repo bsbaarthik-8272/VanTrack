@@ -83,7 +83,7 @@ export const transactionsApi = {
    *
    * DELETE /api/v1/transactions/{id}
    */
-  deleteTransaction: async (id: number): Promise<void> => {
-    await apiClient.delete<void>(`${TRANSACTIONS_BASE_PATH}/${id}`);
+  deleteTransaction: async (transactionId: number): Promise<void> => {
+    await apiClient.delete(`${TRANSACTIONS_BASE_PATH}/${transactionId}`);
   },
 };

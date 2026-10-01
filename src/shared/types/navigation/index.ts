@@ -11,6 +11,14 @@ export type AuthStackParamList = {
 
 export type MainStackParamList = {
   MainTabs: undefined;
+
+  TransactionDetails: {
+    transactionId: number;
+  };
+
+  EditTransaction: {
+    transactionId: number;
+  };
 };
 
 export type BottomTabParamList = {

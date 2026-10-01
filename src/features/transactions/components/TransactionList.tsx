@@ -17,6 +17,8 @@ type TransactionGroup = {
 type TransactionListProps = {
   transactions: TransactionResponse[];
 
+  onTransactionPress?: (transaction: TransactionResponse) => void;
+
   onEndReached?: () => void;
 
   isFetchingNextPage?: boolean;
@@ -36,6 +38,7 @@ const SECTION_ORDER: TransactionSection[] = ['Today', 'Yesterday', 'Earlier'];
 
 export const TransactionList = ({
   transactions,
+  onTransactionPress,
   onEndReached,
   isFetchingNextPage = false,
   hasNextPage = false,
@@ -101,7 +104,11 @@ export const TransactionList = ({
         keyExtractor={(item) => item.date}
         renderItem={({ item }) => (
           <View style={styles.group}>
-            <TransactionDateSection title={item.date} transactions={item.transactions} />
+            <TransactionDateSection
+              title={item.date}
+              transactions={item.transactions}
+              onTransactionPress={onTransactionPress}
+            />
           </View>
         )}
         onEndReached={onEndReached}

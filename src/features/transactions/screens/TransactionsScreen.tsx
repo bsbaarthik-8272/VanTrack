@@ -1,7 +1,11 @@
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { useState } from 'react';
 import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 
+import { MAIN_ROUTES } from '../../../shared/constants/routes';
 import { useTheme } from '../../../shared/theme';
+import type { MainStackParamList } from '../../../shared/types/navigation';
 import {
   ManualTransactionButton,
   TransactionEmptyState,
@@ -14,11 +18,20 @@ import {
 } from '../components';
 import type { TransactionDateRange } from '../components/TransactionFilters';
 import { useDebouncedValue, useTransactionSearchQuery } from '../hooks';
-import type { TransactionSortBy, TransactionSortDirection, TransactionType } from '../types';
+import type {
+  TransactionResponse,
+  TransactionSortBy,
+  TransactionSortDirection,
+  TransactionType,
+} from '../types';
 import { getTransactionDateRange } from '../utils';
+
+type TransactionsNavigationProp = NativeStackNavigationProp<MainStackParamList>;
 
 export const TransactionsScreen = () => {
   const { theme } = useTheme();
+
+  const navigation = useNavigation<TransactionsNavigationProp>();
 
   const [merchant, setMerchant] = useState('');
 
@@ -62,6 +75,22 @@ export const TransactionsScreen = () => {
   });
 
   const transactions = data?.pages.flatMap((page) => page.transactions) ?? [];
+
+  /**
+   * Opens the transaction details screen.
+   *
+   * Task 18:
+   * Transactions List
+   *        ↓
+   * Transaction Details
+   *
+   * Only the transaction ID is passed.
+   */
+  const handleTransactionPress = (transaction: TransactionResponse) => {
+    navigation.navigate(MAIN_ROUTES.TRANSACTION_DETAILS, {
+      transactionId: transaction.id,
+    });
+  };
 
   const handleAddTransaction = () => {
     // Navigation will be wired in a later FE-015 task.
@@ -234,6 +263,7 @@ export const TransactionsScreen = () => {
             <>
               <TransactionList
                 transactions={transactions}
+                onTransactionPress={handleTransactionPress}
                 onEndReached={handleLoadMore}
                 hasNextPage={hasNextPage}
                 isFetchingNextPage={isFetchingNextPage}
