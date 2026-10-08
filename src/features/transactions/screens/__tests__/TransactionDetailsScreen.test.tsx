@@ -3,6 +3,12 @@ import type { ReactNode } from 'react';
 
 import type { TransactionResponse } from '../../types';
 
+jest.mock('react-native-ui-datepicker', () => ({
+  __esModule: true,
+  useDefaultStyles: () => ({}),
+  default: () => null,
+}));
+
 const mockGoBack = jest.fn();
 const mockNavigate = jest.fn();
 const mockRefetch = jest.fn();
@@ -678,6 +684,34 @@ describe('TransactionDetailsScreen', () => {
       expect(mockMutateAsync).toHaveBeenNthCalledWith(1, 123);
 
       expect(mockMutateAsync).toHaveBeenNthCalledWith(2, 123);
+    });
+
+    it('calls navigation goBack when the back button is pressed', async () => {
+      const { getByRole } = await render(<TransactionDetailsScreen />);
+
+      const backButton = getByRole('button', {
+        name: 'Go back',
+      });
+
+      fireEvent.press(backButton);
+
+      expect(mockGoBack).toHaveBeenCalledTimes(1);
+    });
+
+    it('navigates to Edit Transaction with the correct transaction id', async () => {
+      const { getByRole } = await render(<TransactionDetailsScreen />);
+
+      const editButton = getByRole('button', {
+        name: 'Edit transaction',
+      });
+
+      fireEvent.press(editButton);
+
+      expect(mockNavigate).toHaveBeenCalledTimes(1);
+
+      expect(mockNavigate).toHaveBeenCalledWith('EditTransaction', {
+        transactionId: 123,
+      });
     });
   });
 });

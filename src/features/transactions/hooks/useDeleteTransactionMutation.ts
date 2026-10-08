@@ -17,6 +17,10 @@ export const useDeleteTransactionMutation = () => {
       await queryClient.invalidateQueries({
         queryKey: ['transactions'],
       });
+
+      await queryClient.invalidateQueries({
+        queryKey: ['dashboard'],
+      });
     },
   });
 };

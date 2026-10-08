@@ -16,6 +16,7 @@ import {
 } from '../../../assets/svg';
 import { AppText } from '../../../shared/components';
 import { useTheme } from '../../../shared/theme';
+import { formatTransactionCategory, formatTransactionMerchant } from '../../transactions/utils';
 import type { TransactionResponse } from '../types';
 
 type RecentTransactionsProps = {
@@ -359,15 +360,15 @@ const TransactionRow = ({ transaction, currency }: TransactionRowProps) => {
   const typeLabel = isIncome ? 'Income' : 'Expense';
 
   const transactionDate = formatTransactionDate(transaction.transactionDate);
+  const merchantLabel = formatTransactionMerchant(transaction.merchant);
+  const categoryLabel = formatTransactionCategory(transaction.category);
 
   return (
     <View
       style={styles.row}
       accessible
       accessibilityRole="text"
-      accessibilityLabel={`${transaction.merchant}. ${
-        transaction.category
-      }. ${transactionDate}. ${typeLabel} ${amount}.`}
+      accessibilityLabel={`${merchantLabel}. ${categoryLabel}. ${transactionDate}. ${typeLabel} ${amount}.`}
     >
       <View style={styles.left}>
         <View style={styles.icon}>
@@ -376,11 +377,11 @@ const TransactionRow = ({ transaction, currency }: TransactionRowProps) => {
 
         <View style={styles.details}>
           <AppText style={styles.merchant} numberOfLines={1}>
-            {transaction.merchant}
+            {merchantLabel}
           </AppText>
 
           <AppText style={styles.meta} numberOfLines={1}>
-            {transaction.category} • {transactionDate}
+            {categoryLabel} • {transactionDate}
           </AppText>
         </View>
       </View>

@@ -11,6 +11,7 @@ export const AUTH_ROUTES = {
 
 export const MAIN_ROUTES = {
   MAIN_TABS: 'MainTabs',
+  ADD_TRANSACTION: 'AddTransaction',
   TRANSACTION_DETAILS: 'TransactionDetails',
   EDIT_TRANSACTION: 'EditTransaction',
 } as const;

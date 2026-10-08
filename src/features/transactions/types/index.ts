@@ -67,7 +67,39 @@ export type UpdateTransactionRequest = {
 };
 
 /**
- * Query parameters supported by:
+ * Fields maintained by the Add/Edit Transaction form.
+ *
+ * The form keeps amount as a string while the user is editing.
+ * It will be converted to a number before creating the API
+ * request.
+ */
+export type TransactionFormValues = {
+  amount: string;
+  merchant: string;
+  category: string;
+  transactionType: TransactionType;
+  transactionDate: string;
+  source: string;
+};
+
+/**
+ * Form values used when creating a transaction.
+ *
+ * Source is required for create mode according to the backend
+ * CreateTransactionRequest contract.
+ */
+export type CreateTransactionFormValues = TransactionFormValues;
+
+/**
+ * Form values used when editing a transaction.
+ *
+ * Source is intentionally excluded because it is not supported
+ * by UpdateTransactionRequest.
+ */
+export type EditTransactionFormValues = Omit<TransactionFormValues, 'source'>;
+
+/**
+ * Query parameters supported by transaction search.
  *
  * GET /api/v1/transactions/search
  */

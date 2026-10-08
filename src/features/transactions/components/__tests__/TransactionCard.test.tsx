@@ -144,6 +144,17 @@ describe('TransactionCard', () => {
     expect(getByText('Expense')).toBeTruthy();
   });
 
+  it('formats uppercase category codes as display labels', async () => {
+    const { getByText, queryByText } = await render(
+      <TransactionCard transaction={createTransaction({ merchant: 'SWIGGY', category: 'FOOD' })} />,
+    );
+
+    expect(getByText('Swiggy')).toBeTruthy();
+    expect(queryByText('SWIGGY')).toBeNull();
+    expect(getByText(/Food/)).toBeTruthy();
+    expect(queryByText(/FOOD/)).toBeNull();
+  });
+
   it('renders the expense amount with a negative prefix', async () => {
     const { getByText } = await render(
       <TransactionCard

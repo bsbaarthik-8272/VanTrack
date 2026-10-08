@@ -12,6 +12,12 @@ export { TransactionErrorState } from './TransactionErrorState';
 export type { TransactionDateRange, TransactionFiltersProps } from './TransactionFilters';
 export { TransactionFilters } from './TransactionFilters';
 export { TransactionFilterSheet } from './TransactionFilterSheet';
+export {
+  TransactionForm,
+  type TransactionFormMode,
+  type TransactionFormProps,
+  type TransactionFormValues,
+} from './TransactionForm';
 export { TransactionGroupHeader } from './TransactionGroupHeader';
 export { TransactionInformationSection } from './TransactionInformationSection';
 export { TransactionList } from './TransactionList';

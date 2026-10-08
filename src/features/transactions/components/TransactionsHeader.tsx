@@ -5,10 +5,16 @@ import { AppText } from '../../../shared/components';
 import { useTheme } from '../../../shared/theme';
 
 type TransactionsHeaderProps = {
+  title?: string;
+  subtitle?: string;
   onBackPress?: () => void;
 };
 
-export const TransactionsHeader = ({ onBackPress }: TransactionsHeaderProps) => {
+export const TransactionsHeader = ({
+  title = 'Transactions',
+  subtitle = 'Manage your expenses with fast search and filters',
+  onBackPress,
+}: TransactionsHeaderProps) => {
   const { theme } = useTheme();
 
   const styles = StyleSheet.create({
@@ -72,11 +78,11 @@ export const TransactionsHeader = ({ onBackPress }: TransactionsHeaderProps) => 
 
       <View style={styles.content}>
         <AppText style={styles.title} numberOfLines={1}>
-          Transactions
+          {title}
         </AppText>
 
         <AppText style={styles.subtitle} numberOfLines={2}>
-          Manage your expenses with fast search and filters
+          {subtitle}
         </AppText>
       </View>
     </View>

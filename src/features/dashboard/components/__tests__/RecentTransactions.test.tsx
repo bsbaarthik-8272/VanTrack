@@ -34,6 +34,20 @@ describe('RecentTransactions', () => {
     expect(getByText('Expense')).toBeTruthy();
   });
 
+  it('formats uppercase category codes as display labels', async () => {
+    const { getByText, queryByText } = await render(
+      <RecentTransactions
+        transactions={[createTransaction({ merchant: 'SWIGGY', category: 'FOOD' })]}
+        currency="INR"
+      />,
+    );
+
+    expect(getByText('Swiggy')).toBeTruthy();
+    expect(queryByText('SWIGGY')).toBeNull();
+    expect(getByText(/Food/)).toBeTruthy();
+    expect(queryByText(/FOOD/)).toBeNull();
+  });
+
   it('renders income transactions correctly', async () => {
     const transaction = createTransaction({
       id: 2,

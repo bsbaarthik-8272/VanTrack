@@ -93,7 +93,7 @@ export const TransactionsScreen = () => {
   };
 
   const handleAddTransaction = () => {
-    // Navigation will be wired in a later FE-015 task.
+    navigation.navigate(MAIN_ROUTES.ADD_TRANSACTION);
   };
 
   const handleClearSearch = () => {
@@ -205,7 +205,11 @@ export const TransactionsScreen = () => {
   return (
     <View style={styles.container}>
       <View style={styles.content}>
-        <TransactionsHeader />
+        <TransactionsHeader
+          title="Transactions"
+          subtitle="Manage your expenses with fast search and filters"
+          onBackPress={() => navigation.goBack()}
+        />
 
         <View style={styles.search}>
           <TransactionSearchBar value={merchant} onChangeText={setMerchant} />

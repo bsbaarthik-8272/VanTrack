@@ -19,6 +19,10 @@ import { AppIcon } from '../../../shared/components/icons/AppIcon';
 import { useTheme } from '../../../shared/theme';
 import type { TransactionResponse } from '../types';
 import { getTransactionRelativeDateTime, getTransactionTime } from '../utils';
+import {
+  formatTransactionCategory,
+  formatTransactionMerchant,
+} from '../utils/transactionCategoryLabel';
 
 type TransactionCardProps = {
   transaction: TransactionResponse;
@@ -86,7 +90,9 @@ export const TransactionCard = ({
 
   const iconBackground = isIncome ? theme.colors.surfaceMuted : theme.colors.background;
 
+  const merchantLabel = formatTransactionMerchant(transaction.merchant);
   const CategoryIcon = getCategoryIcon(transaction.category);
+  const categoryLabel = formatTransactionCategory(transaction.category);
 
   const transactionDateText = showRelativeDate
     ? getTransactionRelativeDateTime(transaction.transactionDate)
@@ -98,9 +104,7 @@ export const TransactionCard = ({
     <Pressable
       accessible
       accessibilityRole="button"
-      accessibilityLabel={`${transaction.merchant}, ${
-        transaction.category
-      }, ${transactionType.toLowerCase()}, ${formatAmount(transaction.amount)}`}
+      accessibilityLabel={`${merchantLabel}, ${categoryLabel}, ${transactionType.toLowerCase()}, ${formatAmount(transaction.amount)}`}
       onPress={onPress}
       style={({ pressed }) => [styles.card, pressed && styles.cardPressed]}
     >
@@ -127,11 +131,11 @@ export const TransactionCard = ({
 
         <View style={styles.transactionDetails}>
           <Text numberOfLines={1} style={styles.merchant}>
-            {transaction.merchant}
+            {merchantLabel}
           </Text>
 
           <Text numberOfLines={1} style={styles.metadata}>
-            {transaction.category}
+            {categoryLabel}
             {transactionDateText ? ` • ${transactionDateText}` : ''}
           </Text>
         </View>

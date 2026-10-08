@@ -5,6 +5,12 @@ import { MAIN_ROUTES } from '../../../../shared/constants/routes';
 import { useTransactionSearchQuery } from '../../hooks';
 import { TransactionsScreen } from '../TransactionsScreen';
 
+jest.mock('react-native-ui-datepicker', () => ({
+  __esModule: true,
+  useDefaultStyles: () => ({}),
+  default: () => null,
+}));
+
 jest.mock('@react-navigation/native', () => ({
   ...jest.requireActual('@react-navigation/native'),
   useNavigation: jest.fn(),
@@ -65,5 +71,17 @@ describe('TransactionsScreen navigation', () => {
     expect(mockNavigate).toHaveBeenCalledWith(MAIN_ROUTES.TRANSACTION_DETAILS, {
       transactionId: 123,
     });
+  });
+
+  it('navigates to add transaction screen when add transaction is pressed', async () => {
+    const rendered = await render(<TransactionsScreen />);
+
+    const addButton = rendered.getByRole('button', {
+      name: 'Add transaction',
+    });
+
+    fireEvent.press(addButton);
+
+    expect(mockNavigate).toHaveBeenCalledWith(MAIN_ROUTES.ADD_TRANSACTION);
   });
 });

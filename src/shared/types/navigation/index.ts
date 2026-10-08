@@ -12,6 +12,8 @@ export type AuthStackParamList = {
 export type MainStackParamList = {
   MainTabs: undefined;
 
+  AddTransaction: undefined;
+
   TransactionDetails: {
     transactionId: number;
   };

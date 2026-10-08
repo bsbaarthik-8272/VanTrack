@@ -6,3 +6,4 @@ export {
   useTransactionSearchQuery,
 } from './useTransactionSearchQuery';
 export { TRANSACTIONS_QUERY_KEY, useTransactionsQuery } from './useTransactionsQuery';
+export { useUpdateTransactionMutation } from './useUpdateTransactionMutation';
