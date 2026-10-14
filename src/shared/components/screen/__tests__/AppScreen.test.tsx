@@ -25,6 +25,16 @@ describe('AppScreen', () => {
     expect(getByTestId('app-screen-scroll')).toBeTruthy();
   });
 
+  it('renders a non-intercepting overlay above scrollable content', async () => {
+    const { getByTestId } = await render(
+      <AppScreen scrollable overlay={<AppText testID="app-screen-overlay">Toast message</AppText>}>
+        <AppText>Scrollable content</AppText>
+      </AppScreen>,
+    );
+
+    expect(getByTestId('app-screen-overlay')).toBeTruthy();
+  });
+
   it('accepts custom style and content container style', async () => {
     const { getByTestId } = await render(
       <AppScreen

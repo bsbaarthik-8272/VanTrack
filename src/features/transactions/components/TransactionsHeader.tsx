@@ -8,12 +8,16 @@ type TransactionsHeaderProps = {
   title?: string;
   subtitle?: string;
   onBackPress?: () => void;
+  headerAccessibilityLabel?: string;
+  backAccessibilityLabel?: string;
 };
 
 export const TransactionsHeader = ({
   title = 'Transactions',
   subtitle = 'Manage your expenses with fast search and filters',
   onBackPress,
+  headerAccessibilityLabel = 'Transactions',
+  backAccessibilityLabel = 'Go back',
 }: TransactionsHeaderProps) => {
   const { theme } = useTheme();
 
@@ -64,13 +68,13 @@ export const TransactionsHeader = ({
       style={styles.container}
       accessible
       accessibilityRole="header"
-      accessibilityLabel="Transactions"
+      accessibilityLabel={headerAccessibilityLabel}
     >
       <Pressable
         style={({ pressed }) => [styles.backButton, pressed && { opacity: 0.7 }]}
         onPress={onBackPress}
         accessibilityRole="button"
-        accessibilityLabel="Go back"
+        accessibilityLabel={backAccessibilityLabel}
         accessibilityHint="Returns to the previous screen"
       >
         <BackIcon width={22} height={18} />

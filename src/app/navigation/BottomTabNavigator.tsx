@@ -3,6 +3,7 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { DashboardScreen } from '../../features/dashboard/screens';
+import { ReportsScreen } from '../../features/reports/screens';
 import { TransactionsScreen } from '../../features/transactions/screens';
 import { AppBottomBar } from '../../shared/components';
 import { TAB_ROUTES } from '../../shared/constants/routes';
@@ -22,8 +23,6 @@ const PlaceholderScreen = ({ title }: PlaceholderScreenProps) => {
 
 const AnalyticsScreen = () => <PlaceholderScreen title="Analytics" />;
 
-const ReportsScreen = () => <PlaceholderScreen title="Reports" />;
-
 const ProfileScreen = () => <PlaceholderScreen title="Profile" />;
 
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
@@ -31,6 +30,7 @@ const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 const BottomTabNavigator = () => {
   return (
     <BottomTab.Navigator
+      backBehavior="firstRoute"
       tabBar={(props) => <AppBottomBar {...props} />}
       screenOptions={{
         headerShown: false,

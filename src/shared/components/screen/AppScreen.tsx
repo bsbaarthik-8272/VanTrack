@@ -3,6 +3,7 @@ import {
   type ScrollViewProps,
   type StyleProp,
   StyleSheet,
+  View,
   type ViewStyle,
 } from 'react-native';
 import { type Edge, SafeAreaView } from 'react-native-safe-area-context';
@@ -16,6 +17,7 @@ export interface AppScreenProps {
   contentContainerStyle?: StyleProp<ViewStyle>;
   edges?: Edge[];
   scrollViewProps?: Omit<ScrollViewProps, 'style' | 'contentContainerStyle'>;
+  overlay?: React.ReactNode;
 }
 
 export const AppScreen = ({
@@ -25,6 +27,7 @@ export const AppScreen = ({
   contentContainerStyle,
   edges,
   scrollViewProps,
+  overlay,
 }: AppScreenProps) => {
   const { theme } = useTheme();
 
@@ -45,6 +48,11 @@ export const AppScreen = ({
     return (
       <SafeAreaView edges={edges} style={[styles.container, style]}>
         {children}
+        {overlay ? (
+          <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
+            {overlay}
+          </View>
+        ) : null}
       </SafeAreaView>
     );
   }
@@ -57,6 +65,11 @@ export const AppScreen = ({
       >
         {children}
       </ScrollView>
+      {overlay ? (
+        <View pointerEvents="box-none" style={StyleSheet.absoluteFill}>
+          {overlay}
+        </View>
+      ) : null}
     </SafeAreaView>
   );
 };
