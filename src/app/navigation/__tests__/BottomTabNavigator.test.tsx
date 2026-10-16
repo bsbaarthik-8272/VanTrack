@@ -1,6 +1,7 @@
-import { render } from '@testing-library/react-native';
+import { render, waitFor } from '@testing-library/react-native';
 import React from 'react';
 
+import { AnalyticsScreen } from '../../../features/analytics/screens';
 import { ReportsScreen } from '../../../features/reports/screens';
 import { TAB_ROUTES } from '../../../shared/constants/routes';
 import BottomTabNavigator from '../BottomTabNavigator';
@@ -29,6 +30,10 @@ jest.mock('../../../features/dashboard/screens', () => ({
   DashboardScreen: () => null,
 }));
 
+jest.mock('../../../features/analytics/screens', () => ({
+  AnalyticsScreen: () => null,
+}));
+
 jest.mock('../../../features/transactions/screens', () => ({
   TransactionsScreen: () => null,
 }));
@@ -46,13 +51,31 @@ describe('BottomTabNavigator', () => {
     mockScreens.length = 0;
   });
 
-  it('registers ReportsScreen under the Reports tab route', () => {
+  it('registers ReportsScreen under the Reports tab route', async () => {
     render(<BottomTabNavigator />);
+
+    await waitFor(() => {
+      expect(mockScreens).toHaveLength(5);
+    });
 
     const reportsTab = mockScreens.find((screen) => screen.name === TAB_ROUTES.REPORTS);
 
     expect(reportsTab).toBeDefined();
     expect(reportsTab?.component).toBe(ReportsScreen);
     expect(reportsTab?.options?.title).toBe('Reports');
+  });
+
+  it('registers AnalyticsScreen under the existing Analytics tab route', async () => {
+    render(<BottomTabNavigator />);
+
+    await waitFor(() => {
+      expect(mockScreens).toHaveLength(5);
+    });
+
+    const analyticsTab = mockScreens.find((screen) => screen.name === TAB_ROUTES.ANALYTICS);
+
+    expect(analyticsTab).toBeDefined();
+    expect(analyticsTab?.component).toBe(AnalyticsScreen);
+    expect(analyticsTab?.options?.title).toBe('Analytics');
   });
 });

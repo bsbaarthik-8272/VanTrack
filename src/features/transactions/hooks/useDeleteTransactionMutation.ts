@@ -1,5 +1,6 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
+import { ANALYTICS_QUERY_KEYS } from '../../analytics/hooks/queryKeys';
 import { transactionsApi } from '../api';
 import { TRANSACTION_QUERY_KEY } from './useTransactionQuery';
 
@@ -20,6 +21,10 @@ export const useDeleteTransactionMutation = () => {
 
       await queryClient.invalidateQueries({
         queryKey: ['dashboard'],
+      });
+
+      await queryClient.invalidateQueries({
+        queryKey: ANALYTICS_QUERY_KEYS.all,
       });
     },
   });

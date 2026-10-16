@@ -2,6 +2,7 @@ import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
+import { AnalyticsScreen } from '../../features/analytics/screens';
 import { DashboardScreen } from '../../features/dashboard/screens';
 import { ReportsScreen } from '../../features/reports/screens';
 import { TransactionsScreen } from '../../features/transactions/screens';
@@ -20,8 +21,6 @@ const PlaceholderScreen = ({ title }: PlaceholderScreenProps) => {
     </View>
   );
 };
-
-const AnalyticsScreen = () => <PlaceholderScreen title="Analytics" />;
 
 const ProfileScreen = () => <PlaceholderScreen title="Profile" />;
 

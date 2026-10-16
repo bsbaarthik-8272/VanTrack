@@ -106,6 +106,7 @@ describe('AddTransactionScreen', () => {
     });
 
     expect(mockInvalidateQueries).toHaveBeenCalledWith({ queryKey: ['dashboard'] });
+    expect(mockInvalidateQueries).toHaveBeenCalledWith({ queryKey: ['analytics'] });
   });
 
   it('does not navigate back when transaction creation fails', async () => {

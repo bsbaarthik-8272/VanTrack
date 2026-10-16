@@ -47,7 +47,7 @@ describe('useUpdateTransactionMutation', () => {
     jest.clearAllMocks();
   });
 
-  it('invalidates the edited transaction, transaction lists, and dashboard after success', async () => {
+  it('invalidates the edited transaction, transaction lists, dashboard, and analytics after success', async () => {
     mockedUpdateTransaction.mockResolvedValue(updatedTransaction);
 
     const queryClient = createQueryClient();
@@ -75,6 +75,7 @@ describe('useUpdateTransactionMutation', () => {
     });
     expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: ['transactions'] });
     expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: ['dashboard'] });
+    expect(invalidateQueries).toHaveBeenCalledWith({ queryKey: ['analytics'] });
 
     unmount();
     queryClient.clear();

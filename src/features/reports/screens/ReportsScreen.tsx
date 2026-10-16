@@ -1,8 +1,8 @@
 import dayjs from 'dayjs';
 import { useEffect, useRef, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { ScrollView, StyleSheet, View } from 'react-native';
 
-import { AppEmptyState, AppFeedback, AppScreen } from '../../../shared/components';
+import { AppEmptyState, AppFeedback } from '../../../shared/components';
 import { handleAppError } from '../../../shared/errors';
 import { useTheme } from '../../../shared/theme';
 import {
@@ -104,7 +104,19 @@ export const ReportsScreen = () => {
   const { theme } = useTheme();
 
   const styles = StyleSheet.create({
+    screen: {
+      flex: 1,
+      backgroundColor: theme.colors.background,
+    },
+
     content: {
+      gap: theme.spacing.md,
+      paddingHorizontal: theme.spacing.lg,
+      paddingTop: theme.spacing.xl,
+      paddingBottom: theme.spacing.xl,
+    },
+
+    sections: {
       gap: theme.spacing.md,
     },
 
@@ -120,116 +132,115 @@ export const ReportsScreen = () => {
   });
 
   return (
-    <AppScreen
-      scrollable
-      overlay={
-        exportSuccessMessage ? (
-          <AppFeedback
-            variant="success"
-            title="Export successful"
-            message={exportSuccessMessage}
-            testID="reports-export-success"
-            style={styles.toast}
-          />
-        ) : exportErrorMessage ? (
-          <AppFeedback
-            variant="error"
-            title="Export failed"
-            message={exportErrorMessage}
-            testID="reports-export-error"
-            style={styles.toast}
-          />
-        ) : null
-      }
-    >
-      <ReportsHeader />
+    <View style={styles.screen}>
+      <ScrollView contentContainerStyle={styles.content}>
+        <ReportsHeader />
 
-      <View style={styles.content}>
-        <ReportQueryState
-          isLoading={monthlyAnalyticsQuery.isLoading}
-          isError={monthlyAnalyticsQuery.isError}
-          hasData={Boolean(monthlyAnalyticsQuery.data)}
-          error={
-            monthlyAnalyticsQuery.isError
-              ? handleAppError(monthlyAnalyticsQuery.error).userFacing
-              : null
-          }
-          loadingMessage="Loading financial summary..."
-          errorTitle="Unable to load financial summary"
-          retryLabel="Retry summary"
-          loadingTestID="reports-summary-loading"
-          errorTestID="reports-summary-error"
-          refreshErrorTestID="reports-summary-refresh-error"
-          onRetry={() => {
-            void monthlyAnalyticsQuery.refetch();
-          }}
-        />
-
-        {monthlyAnalyticsQuery.data ? (
-          monthlyAnalyticsQuery.data.transactionCount === 0 ? (
-            <AppEmptyState
-              testID="report-summary-empty-state"
-              title="No transactions yet"
-              description="Your financial summary will appear here once you have transactions for this month."
-            />
-          ) : (
-            <ReportSummaryCard
-              period={period}
-              transactionCount={monthlyAnalyticsQuery.data.transactionCount}
-              income={monthlyAnalyticsQuery.data.totalIncome}
-              expense={monthlyAnalyticsQuery.data.totalExpense}
-              savings={monthlyAnalyticsQuery.data.savings}
-            />
-          )
-        ) : null}
-
-        <QuickExportCard
-          selectedFormat={exportFormat}
-          onFormatSelect={setExportFormat}
-          disabled={isExporting}
-        />
-
-        <ReportFilters
-          dateRange={dateRange}
-          dateRangePreset={dateRangePreset}
-          onDateRangeChange={handleDateRangeChange}
-        />
-
-        <ReportQueryState
-          isLoading={monthlyTrendQuery.isLoading}
-          isError={monthlyTrendQuery.isError}
-          hasData={Boolean(monthlyTrendQuery.data)}
-          error={
-            monthlyTrendQuery.isError ? handleAppError(monthlyTrendQuery.error).userFacing : null
-          }
-          loadingMessage="Loading monthly breakdown..."
-          errorTitle="Unable to load monthly breakdown"
-          retryLabel="Retry breakdown"
-          loadingTestID="reports-breakdown-loading"
-          errorTestID="reports-breakdown-error"
-          refreshErrorTestID="reports-breakdown-refresh-error"
-          onRetry={() => {
-            void monthlyTrendQuery.refetch();
-          }}
-        />
-
-        {monthlyTrendQuery.data ? (
-          <MonthlyBreakdownCard period={period} data={weeklyBreakdown} />
-        ) : null}
-
-        <RecentExportsCard />
-
-        <GenerateReportButton
-          format={exportFormat}
-          onPress={() => {
-            if (exportFormat) {
-              void handleExport(exportFormat);
+        <View style={styles.sections}>
+          <ReportQueryState
+            isLoading={monthlyAnalyticsQuery.isLoading}
+            isError={monthlyAnalyticsQuery.isError}
+            hasData={Boolean(monthlyAnalyticsQuery.data)}
+            error={
+              monthlyAnalyticsQuery.isError
+                ? handleAppError(monthlyAnalyticsQuery.error).userFacing
+                : null
             }
-          }}
-          disabled={isExporting}
-          loading={isExporting}
+            loadingMessage="Loading financial summary..."
+            errorTitle="Unable to load financial summary"
+            retryLabel="Retry summary"
+            loadingTestID="reports-summary-loading"
+            errorTestID="reports-summary-error"
+            refreshErrorTestID="reports-summary-refresh-error"
+            onRetry={() => {
+              void monthlyAnalyticsQuery.refetch();
+            }}
+          />
+
+          {monthlyAnalyticsQuery.data ? (
+            monthlyAnalyticsQuery.data.transactionCount === 0 ? (
+              <AppEmptyState
+                testID="report-summary-empty-state"
+                title="No transactions yet"
+                description="Your financial summary will appear here once you have transactions for this month."
+              />
+            ) : (
+              <ReportSummaryCard
+                period={period}
+                transactionCount={monthlyAnalyticsQuery.data.transactionCount}
+                income={monthlyAnalyticsQuery.data.totalIncome}
+                expense={monthlyAnalyticsQuery.data.totalExpense}
+                savings={monthlyAnalyticsQuery.data.savings}
+              />
+            )
+          ) : null}
+
+          <QuickExportCard
+            selectedFormat={exportFormat}
+            onFormatSelect={setExportFormat}
+            disabled={isExporting}
+          />
+
+          <ReportFilters
+            dateRange={dateRange}
+            dateRangePreset={dateRangePreset}
+            onDateRangeChange={handleDateRangeChange}
+          />
+
+          <ReportQueryState
+            isLoading={monthlyTrendQuery.isLoading}
+            isError={monthlyTrendQuery.isError}
+            hasData={Boolean(monthlyTrendQuery.data)}
+            error={
+              monthlyTrendQuery.isError ? handleAppError(monthlyTrendQuery.error).userFacing : null
+            }
+            loadingMessage="Loading monthly breakdown..."
+            errorTitle="Unable to load monthly breakdown"
+            retryLabel="Retry breakdown"
+            loadingTestID="reports-breakdown-loading"
+            errorTestID="reports-breakdown-error"
+            refreshErrorTestID="reports-breakdown-refresh-error"
+            onRetry={() => {
+              void monthlyTrendQuery.refetch();
+            }}
+          />
+
+          {monthlyTrendQuery.data ? (
+            <MonthlyBreakdownCard period={period} data={weeklyBreakdown} />
+          ) : null}
+
+          <RecentExportsCard />
+
+          <GenerateReportButton
+            format={exportFormat}
+            onPress={() => {
+              if (exportFormat) {
+                void handleExport(exportFormat);
+              }
+            }}
+            disabled={isExporting}
+            loading={isExporting}
+          />
+        </View>
+      </ScrollView>
+
+      {exportSuccessMessage ? (
+        <AppFeedback
+          variant="success"
+          title="Export successful"
+          message={exportSuccessMessage}
+          testID="reports-export-success"
+          style={styles.toast}
         />
-      </View>
-    </AppScreen>
+      ) : exportErrorMessage ? (
+        <AppFeedback
+          variant="error"
+          title="Export failed"
+          message={exportErrorMessage}
+          testID="reports-export-error"
+          style={styles.toast}
+        />
+      ) : null}
+    </View>
   );
 };

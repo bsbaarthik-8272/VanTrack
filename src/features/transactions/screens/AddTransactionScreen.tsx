@@ -6,6 +6,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { useTheme } from '../../../shared/theme';
 import type { MainStackParamList } from '../../../shared/types/navigation';
+import { ANALYTICS_QUERY_KEYS } from '../../analytics/hooks/queryKeys';
 import { transactionsApi } from '../api';
 import { TransactionForm, TransactionsHeader } from '../components';
 import type { TransactionFormValues } from '../components/TransactionForm';
@@ -64,6 +65,9 @@ export const AddTransactionScreen = () => {
       });
       await queryClient.invalidateQueries({
         queryKey: ['dashboard'],
+      });
+      await queryClient.invalidateQueries({
+        queryKey: ANALYTICS_QUERY_KEYS.all,
       });
 
       navigation.goBack();

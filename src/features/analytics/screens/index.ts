@@ -1,1 +1,1 @@
-export {};
+export { AnalyticsScreen } from './AnalyticsScreen';
