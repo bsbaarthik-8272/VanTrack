@@ -1,28 +1,14 @@
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import React from 'react';
-import { StyleSheet, Text, View } from 'react-native';
 
 import { AnalyticsScreen } from '../../features/analytics/screens';
 import { DashboardScreen } from '../../features/dashboard/screens';
+import { ProfileScreen } from '../../features/profile/screens';
 import { ReportsScreen } from '../../features/reports/screens';
 import { TransactionsScreen } from '../../features/transactions/screens';
 import { AppBottomBar } from '../../shared/components';
 import { TAB_ROUTES } from '../../shared/constants/routes';
 import { BottomTabParamList } from '../../shared/types/navigation';
-
-type PlaceholderScreenProps = {
-  title: string;
-};
-
-const PlaceholderScreen = ({ title }: PlaceholderScreenProps) => {
-  return (
-    <View style={styles.container}>
-      <Text style={styles.title}>{title}</Text>
-    </View>
-  );
-};
-
-const ProfileScreen = () => <PlaceholderScreen title="Profile" />;
 
 const BottomTab = createBottomTabNavigator<BottomTabParamList>();
 
@@ -79,17 +65,5 @@ const BottomTabNavigator = () => {
     </BottomTab.Navigator>
   );
 };
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-
-  title: {
-    fontSize: 24,
-  },
-});
 
 export default BottomTabNavigator;

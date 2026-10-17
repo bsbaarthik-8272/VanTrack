@@ -7,11 +7,21 @@ const materialIconNames = {
   add: 'add',
   arrowLeft: 'arrow-back',
   arrowUpRight: 'north-east',
+  category: 'category',
+  chevronRight: 'chevron-right',
   chevronLeft: 'chevron-left',
   close: 'close',
+  help: 'help-outline',
+  info: 'info-outline',
+  lock: 'lock-outline',
+  mail: 'mail-outline',
+  notifications: 'notifications-none',
+  person: 'person-outline',
   receipt: 'receipt-long',
   search: 'search',
   settings: 'settings',
+  sms: 'sms',
+  tune: 'tune',
 } as const;
 
 export type AppIconName = keyof typeof materialIconNames;

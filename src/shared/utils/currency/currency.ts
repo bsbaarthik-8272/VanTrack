@@ -1,10 +1,17 @@
-const INR_CURRENCY_FORMATTER = new Intl.NumberFormat('en-IN', {
-  style: 'currency',
-  currency: 'INR',
-  minimumFractionDigits: 0,
-  maximumFractionDigits: 0,
-});
+const DEFAULT_CURRENCY = 'INR';
 
-export const formatCurrency = (amount: number): string => {
-  return INR_CURRENCY_FORMATTER.format(Math.abs(amount));
+export const formatCurrency = (amount: number, currency = DEFAULT_CURRENCY): string => {
+  try {
+    return new Intl.NumberFormat('en-IN', {
+      style: 'currency',
+      currency,
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    }).format(Math.abs(amount));
+  } catch {
+    return Math.abs(amount).toLocaleString('en-IN', {
+      minimumFractionDigits: 0,
+      maximumFractionDigits: 0,
+    });
+  }
 };

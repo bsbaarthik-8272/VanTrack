@@ -37,6 +37,12 @@ export const typography = {
     lineHeight: 28,
   },
 
+  heading4: {
+    fontSize: 22,
+    fontWeight: '700',
+    lineHeight: 28,
+  },
+
   body: {
     fontSize: 16,
     fontWeight: '400',

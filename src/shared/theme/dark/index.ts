@@ -16,7 +16,9 @@ export const darkTheme = {
     secondary: '#94A3B8',
 
     background: '#0F172A',
+    backgroundSubtle: '#111C31',
     surface: '#1E293B',
+    surfaceSubtle: '#172033',
     surfaceMuted: '#334155',
     text: {
       primary: '#F8FAFC',
@@ -37,13 +39,16 @@ export const darkTheme = {
     border: {
       default: '#334155',
       subtle: '#475569',
+      strong: '#64748B',
     },
 
     status: {
       success: '#22C55E',
+      successSurface: '#14532D',
       warning: '#F59E0B',
       error: '#EF4444',
       info: '#60A5FA',
+      infoSurface: '#1E3A8A',
     },
 
     disabled: '#64748B',

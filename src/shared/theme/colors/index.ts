@@ -30,9 +30,19 @@ export const colors = {
   background: '#F5F7FB',
 
   /**
+   * Screen surface used by the current Profile design frame.
+   */
+  backgroundSubtle: '#F7F8FC',
+
+  /**
    * Surface colors used for cards, containers and elevated content.
    */
   surface: '#FFFFFF',
+
+  /**
+   * Light inset surface used by grouped content such as financial metrics.
+   */
+  surfaceSubtle: '#F8FAFC',
 
   /**
    * Muted surface used for secondary UI elements such as avatars.
@@ -69,6 +79,7 @@ export const colors = {
   border: {
     default: '#EDF2F7',
     subtle: '#E8EDF5',
+    strong: '#E2E8F0',
   },
 
   /**
@@ -76,9 +87,11 @@ export const colors = {
    */
   status: {
     success: '#16A34A',
+    successSurface: '#DCFCE7',
     warning: '#F59E0B',
     error: '#DC2626',
     info: '#2563EB',
+    infoSurface: '#DBEAFE',
   },
 
   /**

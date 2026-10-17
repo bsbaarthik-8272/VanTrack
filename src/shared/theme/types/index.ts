@@ -8,7 +8,9 @@ export type ThemeColors = {
   primary: string;
   secondary: string;
   background: string;
+  backgroundSubtle: string;
   surface: string;
+  surfaceSubtle: string;
   surfaceMuted: string;
 
   text: {
@@ -30,13 +32,16 @@ export type ThemeColors = {
   border: {
     default: string;
     subtle: string;
+    strong: string;
   };
 
   status: {
     success: string;
+    successSurface: string;
     warning: string;
     error: string;
     info: string;
+    infoSurface: string;
   };
 
   disabled: string;
