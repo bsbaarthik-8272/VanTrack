@@ -10,7 +10,7 @@ import { ANALYTICS_QUERY_KEYS } from '../../analytics/hooks/queryKeys';
 import { transactionsApi } from '../api';
 import { TransactionForm, TransactionsHeader } from '../components';
 import type { TransactionFormValues } from '../components/TransactionForm';
-import { TRANSACTION_SEARCH_QUERY_KEY } from '../hooks/useTransactionSearchQuery';
+import { TRANSACTION_SEARCH_QUERY_KEY, TRANSACTIONS_QUERY_KEY } from '../hooks';
 import type { CreateTransactionRequest } from '../types';
 
 type AddTransactionNavigationProp = NativeStackNavigationProp<MainStackParamList>;
@@ -62,6 +62,9 @@ export const AddTransactionScreen = () => {
 
       await queryClient.invalidateQueries({
         queryKey: TRANSACTION_SEARCH_QUERY_KEY,
+      });
+      await queryClient.invalidateQueries({
+        queryKey: TRANSACTIONS_QUERY_KEY,
       });
       await queryClient.invalidateQueries({
         queryKey: ['dashboard'],

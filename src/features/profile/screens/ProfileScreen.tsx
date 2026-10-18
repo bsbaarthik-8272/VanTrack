@@ -1,8 +1,11 @@
+import { useNavigation } from '@react-navigation/native';
+import type { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { RefreshControl, StyleSheet, View } from 'react-native';
 
 import { AppErrorState, AppScreen } from '../../../shared/components';
 import { handleAppError } from '../../../shared/errors/errorHandler';
 import { useTheme } from '../../../shared/theme';
+import type { ProfileStackParamList } from '../../../shared/types/navigation';
 import {
   ConnectedServicesSection,
   FinancialOverview,
@@ -11,6 +14,7 @@ import {
   ProfileMenuSection,
   ProfileSummaryCard,
 } from '../components';
+import type { ProfileMenuItem } from '../components/ProfileMenuSection';
 import { useProfileFinancialOverview } from '../hooks';
 import { getProfileDisplayName, getProfileEmail, getProfileInitial } from '../utils';
 
@@ -20,18 +24,24 @@ const accountItems = [
   { icon: 'lock', label: 'Security' },
 ] as const;
 
-const appItems = [
-  { icon: 'category', label: 'Manage Categories' },
-  { icon: 'notifications', label: 'Notifications' },
-  { icon: 'help', label: 'Help & Support' },
-  { icon: 'info', label: 'About VanTrack' },
-] as const;
+type ProfileNavigation = NativeStackNavigationProp<ProfileStackParamList, 'ProfileHome'>;
 
 export const ProfileScreen = () => {
   const { theme } = useTheme();
+  const navigation = useNavigation<ProfileNavigation>();
   const { monthlyBudget, spent, remaining, profileQuery, dashboardQuery } =
     useProfileFinancialOverview();
   const profile = profileQuery.data;
+  const appItems: ProfileMenuItem[] = [
+    {
+      icon: 'category',
+      label: 'Manage Categories',
+      onPress: () => navigation.navigate('Categories'),
+    },
+    { icon: 'notifications', label: 'Notifications' },
+    { icon: 'help', label: 'Help & Support' },
+    { icon: 'info', label: 'About VanTrack' },
+  ];
 
   const styles = StyleSheet.create({
     content: {
@@ -59,8 +69,8 @@ export const ProfileScreen = () => {
           <RefreshControl
             accessibilityLabel="Refresh profile"
             onRefresh={() => {
-              void profileQuery.refetch();
-              void dashboardQuery.refetch();
+              profileQuery.refetch();
+              dashboardQuery.refetch();
             }}
             refreshing={profileQuery.isRefetching || dashboardQuery.isRefetching}
           />
@@ -74,7 +84,7 @@ export const ProfileScreen = () => {
           <AppErrorState
             error={handleAppError(profileQuery.error).userFacing}
             onRetry={() => {
-              void profileQuery.refetch();
+              profileQuery.refetch();
             }}
             title="Unable to load profile"
           />

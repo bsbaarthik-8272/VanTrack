@@ -30,3 +30,8 @@ export type BottomTabParamList = {
   Reports: undefined;
   Profile: undefined;
 };
+
+export type ProfileStackParamList = {
+  ProfileHome: undefined;
+  Categories: undefined;
+};

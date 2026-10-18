@@ -5,13 +5,18 @@ import { ProfileScreen } from '../ProfileScreen';
 
 const mockProfileRefetch = jest.fn();
 const mockDashboardRefetch = jest.fn();
+const mockNavigate = jest.fn();
+
+jest.mock('@react-navigation/native', () => ({
+  useNavigation: () => ({ navigate: mockNavigate }),
+}));
 
 jest.mock('../../hooks', () => ({
   useProfileFinancialOverview: jest.fn(),
 }));
 
 jest.mock('../../components', () => {
-  const { Text } = require('react-native');
+  const { Pressable, Text, View } = require('react-native');
 
   return {
     ConnectedServicesSection: () => <Text testID="connected-services">Services</Text>,
@@ -24,7 +29,22 @@ jest.mock('../../components', () => {
     ProfileHeader: ({ initial }: { initial: string }) => (
       <Text testID="profile-header">{initial}</Text>
     ),
-    ProfileMenuSection: ({ title }: { title: string }) => <Text>{title}</Text>,
+    ProfileMenuSection: ({
+      title,
+      items,
+    }: {
+      title: string;
+      items: { label: string; onPress?: () => void }[];
+    }) => (
+      <View>
+        <Text>{title}</Text>
+        {items.map((item) => (
+          <Pressable key={item.label} accessibilityLabel={item.label} onPress={item.onPress}>
+            <Text>{item.label}</Text>
+          </Pressable>
+        ))}
+      </View>
+    ),
     ProfileSummaryCard: ({ name, email }: { name: string; email: string | null }) => (
       <Text testID="profile-summary">{`${name}|${email ?? 'no-email'}`}</Text>
     ),
@@ -116,6 +136,14 @@ describe('ProfileScreen', () => {
     expect(getByTestId('connected-services')).toBeTruthy();
     expect(getByText('App')).toBeTruthy();
     expect(getByTestId('logout-button')).toBeTruthy();
+  });
+
+  it('opens Categories from Manage Categories', async () => {
+    const { getByLabelText } = await render(<ProfileScreen />);
+
+    fireEvent.press(getByLabelText('Manage Categories'));
+
+    expect(mockNavigate).toHaveBeenCalledWith('Categories');
   });
 
   it('shows profile error feedback and allows recovery', async () => {

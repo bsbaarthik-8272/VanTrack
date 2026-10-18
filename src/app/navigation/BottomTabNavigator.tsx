@@ -3,7 +3,7 @@ import React from 'react';
 
 import { AnalyticsScreen } from '../../features/analytics/screens';
 import { DashboardScreen } from '../../features/dashboard/screens';
-import { ProfileScreen } from '../../features/profile/screens';
+import { ProfileNavigator } from '../../features/profile/navigation';
 import { ReportsScreen } from '../../features/reports/screens';
 import { TransactionsScreen } from '../../features/transactions/screens';
 import { AppBottomBar } from '../../shared/components';
@@ -57,7 +57,7 @@ const BottomTabNavigator = () => {
 
       <BottomTab.Screen
         name={TAB_ROUTES.PROFILE}
-        component={ProfileScreen}
+        component={ProfileNavigator}
         options={{
           title: 'Profile',
         }}

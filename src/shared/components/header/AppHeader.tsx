@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react';
 import { Pressable, type StyleProp, StyleSheet, View, type ViewStyle } from 'react-native';
 
+import { BackIcon } from '../../../assets/svg';
 import { useTheme } from '../../theme';
-import { AppIcon } from '../icons';
 import { AppText } from '../text';
 
 export interface AppHeaderProps {
@@ -88,7 +88,7 @@ export const AppHeader = ({
               },
             ]}
           >
-            <AppIcon name="arrowLeft" />
+            <BackIcon height={18} width={18} />
           </Pressable>
         ) : (
           leftContent

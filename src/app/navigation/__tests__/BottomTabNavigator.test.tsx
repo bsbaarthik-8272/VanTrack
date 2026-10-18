@@ -2,7 +2,7 @@ import { render, waitFor } from '@testing-library/react-native';
 import React from 'react';
 
 import { AnalyticsScreen } from '../../../features/analytics/screens';
-import { ProfileScreen } from '../../../features/profile/screens';
+import { ProfileNavigator } from '../../../features/profile/navigation';
 import { ReportsScreen } from '../../../features/reports/screens';
 import { TAB_ROUTES } from '../../../shared/constants/routes';
 import BottomTabNavigator from '../BottomTabNavigator';
@@ -43,8 +43,8 @@ jest.mock('../../../features/reports/screens', () => ({
   ReportsScreen: () => null,
 }));
 
-jest.mock('../../../features/profile/screens', () => ({
-  ProfileScreen: () => null,
+jest.mock('../../../features/profile/navigation', () => ({
+  ProfileNavigator: () => null,
 }));
 
 jest.mock('../../../shared/components', () => ({
@@ -84,7 +84,7 @@ describe('BottomTabNavigator', () => {
     expect(analyticsTab?.options?.title).toBe('Analytics');
   });
 
-  it('registers ProfileScreen under the existing Profile tab route', async () => {
+  it('registers the Profile navigator under the existing Profile tab route', async () => {
     render(<BottomTabNavigator />);
 
     await waitFor(() => {
@@ -94,7 +94,7 @@ describe('BottomTabNavigator', () => {
     const profileTab = mockScreens.find((screen) => screen.name === TAB_ROUTES.PROFILE);
 
     expect(profileTab).toBeDefined();
-    expect(profileTab?.component).toBe(ProfileScreen);
+    expect(profileTab?.component).toBe(ProfileNavigator);
     expect(profileTab?.options?.title).toBe('Profile');
   });
 });
