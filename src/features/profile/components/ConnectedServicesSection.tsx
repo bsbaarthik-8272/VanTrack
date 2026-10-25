@@ -2,13 +2,24 @@ import { StyleSheet, View } from 'react-native';
 
 import { AppCard, AppText } from '../../../shared/components';
 import { useTheme } from '../../../shared/theme';
-import { getUnavailableServiceStatus } from '../utils';
+import { useGmailConnectionQuery } from '../../gmail/hooks';
+import { getGmailServiceStatus, getUnavailableServiceStatus } from '../utils';
 import { ProfileMenuRow } from './ProfileMenuRow';
 import { ServiceStatusBadge } from './ServiceStatusBadge';
 
-export const ConnectedServicesSection = () => {
+type ConnectedServicesSectionProps = {
+  onGmailPress: () => void;
+};
+
+export const ConnectedServicesSection = ({ onGmailPress }: ConnectedServicesSectionProps) => {
   const { theme } = useTheme();
-  const status = getUnavailableServiceStatus();
+  const gmailQuery = useGmailConnectionQuery();
+  const gmailStatus = getGmailServiceStatus(
+    gmailQuery.data,
+    gmailQuery.isLoading,
+    gmailQuery.isError,
+  );
+  const smsStatus = getUnavailableServiceStatus();
   const styles = StyleSheet.create({
     card: {
       height: 227,
@@ -34,13 +45,14 @@ export const ConnectedServicesSection = () => {
         <ProfileMenuRow
           icon="mail"
           label="Gmail Connection"
-          trailing={<ServiceStatusBadge status={status} />}
+          onPress={onGmailPress}
+          trailing={<ServiceStatusBadge status={gmailStatus} />}
           variant="service"
         />
         <ProfileMenuRow
           icon="sms"
           label="SMS Sync"
-          trailing={<ServiceStatusBadge status={status} />}
+          trailing={<ServiceStatusBadge status={smsStatus} />}
           variant="service"
         />
       </View>

@@ -1,1 +1,1 @@
-export {};
+export { gmailApi } from './gmailApi';

@@ -105,7 +105,7 @@ export const ProfileScreen = () => {
       />
 
       <ProfileMenuSection items={[...accountItems]} title="Account" />
-      <ConnectedServicesSection />
+      <ConnectedServicesSection onGmailPress={() => navigation.navigate('GmailConnection')} />
       <ProfileMenuSection items={[...appItems]} title="App" />
 
       <View style={styles.logout}>

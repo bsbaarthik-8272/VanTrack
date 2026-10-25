@@ -10,7 +10,7 @@ export type AuthStackParamList = {
 };
 
 export type MainStackParamList = {
-  MainTabs: undefined;
+  MainTabs: NavigatorScreenParams<BottomTabParamList> | undefined;
 
   AddTransaction: undefined;
 
@@ -28,10 +28,12 @@ export type BottomTabParamList = {
   Transactions: undefined;
   Analytics: undefined;
   Reports: undefined;
-  Profile: undefined;
+  Profile: NavigatorScreenParams<ProfileStackParamList> | undefined;
 };
 
 export type ProfileStackParamList = {
   ProfileHome: undefined;
   Categories: undefined;
+  GmailConnection: undefined;
 };
+import type { NavigatorScreenParams } from '@react-navigation/native';

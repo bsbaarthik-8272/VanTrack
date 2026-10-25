@@ -1,4 +1,5 @@
 import type { DashboardResponse } from '../../dashboard/types';
+import type { GmailConnectionStatus } from '../../gmail/types';
 import type { UserProfile } from '../types';
 
 export const PROFILE_INITIAL_FALLBACK = '?';
@@ -65,3 +66,16 @@ export const getUnavailableServiceStatus = (): ConnectedServiceStatus => ({
   state: 'unavailable',
   label: 'Unavailable',
 });
+
+export const getGmailServiceStatus = (
+  status?: GmailConnectionStatus,
+  isLoading = false,
+  isError = false,
+): ConnectedServiceStatus => {
+  if (isLoading && !status) return { state: 'loading', label: 'Checking' };
+  if (isError && !status) return { state: 'error', label: 'Status unavailable' };
+  if (status?.requiresReauthorization) return { state: 'error', label: 'Reconnect' };
+  if (status?.connected) return { state: 'connected', label: 'Connected' };
+
+  return { state: 'disconnected', label: 'Not connected' };
+};

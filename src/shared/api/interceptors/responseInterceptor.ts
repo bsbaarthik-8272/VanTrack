@@ -24,6 +24,22 @@ const getHttpErrorMessage = (statusCode: number): string => {
   }
 };
 
+const getRetryAfterSeconds = (headers: unknown): number | undefined => {
+  if (typeof headers !== 'object' || headers === null) return undefined;
+
+  const headersRecord = headers as Record<string, unknown>;
+  const retryAfter = headersRecord['retry-after'] ?? headersRecord['Retry-After'];
+  const retryAfterValue = Array.isArray(retryAfter) ? retryAfter[0] : retryAfter;
+  const retryAfterSeconds =
+    typeof retryAfterValue === 'string' || typeof retryAfterValue === 'number'
+      ? Number(retryAfterValue)
+      : Number.NaN;
+
+  return Number.isInteger(retryAfterSeconds) && retryAfterSeconds > 0
+    ? retryAfterSeconds
+    : undefined;
+};
+
 const normalizeApiError = (error: AxiosError): ApiError => {
   if (!error.response) {
     if (axios.isCancel(error)) {
@@ -48,21 +64,34 @@ const normalizeApiError = (error: AxiosError): ApiError => {
 
   const statusCode = error.response.status;
   const responseData = error.response.data;
+  const retryAfterSeconds = getRetryAfterSeconds(error.response.headers);
 
   if (typeof responseData === 'object' && responseData !== null) {
     const data = responseData as Record<string, unknown>;
+
+    const responseDetails = data.details;
+    const details =
+      retryAfterSeconds === undefined
+        ? responseDetails
+        : {
+            ...(typeof responseDetails === 'object' && responseDetails !== null
+              ? responseDetails
+              : {}),
+            retryAfterSeconds,
+          };
 
     return {
       statusCode,
       message: typeof data.message === 'string' ? data.message : getHttpErrorMessage(statusCode),
       code: typeof data.code === 'string' ? data.code : undefined,
-      details: data.details,
+      details,
     };
   }
 
   return {
     statusCode,
     message: getHttpErrorMessage(statusCode),
+    ...(retryAfterSeconds !== undefined && { details: { retryAfterSeconds } }),
   };
 };
 

@@ -1,7 +1,6 @@
 import { StyleSheet, View } from 'react-native';
 
 import { AppEmptyState, AppText } from '../../../shared/components';
-import { useTheme } from '../../../shared/theme';
 import type { CategorySummary } from '../types';
 import { CategoryRow } from './CategoryRow';
 
@@ -10,7 +9,6 @@ type AllCategoriesSectionProps = {
 };
 
 export const AllCategoriesSection = ({ categories }: AllCategoriesSectionProps) => {
-  const { theme } = useTheme();
   const styles = StyleSheet.create({
     container: { gap: 13 },
     heading: {
